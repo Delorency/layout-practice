@@ -1,5 +1,152 @@
 .container {
-  padding: 40px;
-  max-width: 1200px;
+  max-width: 900px;
   margin: 0 auto;
+  padding: 100px 20px;
+  min-height: 80vh;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #e2e8f0;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.eyebrow {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #fbbf24;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-family: Georgia, serif;
+  font-size: 48px;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.subtitle {
+  font-size: 20px;
+  color: #94a3b8;
+  line-height: 1.6;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.tasksGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.taskCard {
+  background: #171224;
+  padding: 40px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.taskCard:hover {
+  transform: translateY(-5px);
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+.taskCardDisabled {
+  background: #171224;
+  padding: 40px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  opacity: 0.5;
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.taskNumber {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+  color: #c084fc;
+}
+
+.badge {
+  background: rgba(251, 191, 36, 0.1);
+  color: #fbbf24;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+  border: 1px solid rgba(251, 191, 36, 0.2);
+}
+
+.taskCard h2,
+.taskCardDisabled h2 {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  color: #ffffff;
+  margin-bottom: 15px;
+}
+
+.taskCard p,
+.taskCardDisabled p {
+  color: #94a3b8;
+  line-height: 1.6;
+  font-size: 15px;
+  margin-bottom: 30px;
+  flex-grow: 1;
+}
+
+.arrow {
+  color: #fbbf24;
+  font-weight: 600;
+  font-size: 15px;
+  display: inline-block;
+}
+
+@media (max-width: 900px) {
+  .container {
+    padding: 60px 20px;
+  }
+  
+  .title {
+    font-size: 38px;
+  }
+  
+  .tasksGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 40px 15px;
+  }
+  
+  .title {
+    font-size: 32px;
+  }
+  
+  .taskCard,
+  .taskCardDisabled {
+    padding: 25px;
+  }
+  
+  .taskCard h2,
+  .taskCardDisabled h2 {
+    font-size: 22px;
+  }
 }

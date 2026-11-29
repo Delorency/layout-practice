@@ -1,10 +1,68 @@
+import { Link } from 'react-router-dom';
 import styles from './PracticePage.module.css';
 
 export const PracticePage = () => {
   return (
     <div className={styles.container}>
-      <h1>Практические задания</h1>
-      <p>Здесь будут ссылки на задания по верстке.</p>
+      
+      <div className={styles.header}>
+        <p className={styles.eyebrow}>Учебный курс · Веб-разработка</p>
+        <h1 className={styles.title}>Практикум</h1>
+        <p className={styles.subtitle}>
+          Выполненные практические задания по верстке и работе с каскадными 
+          таблицами стилей.
+        </p>
+      </div>
+
+      <div className={styles.tasksGrid}>
+        
+        <Link to="/task1" className={styles.taskCard}>
+          <div className={styles.cardTop}>
+            <span className={styles.taskNumber}>Задание 1</span>
+          </div>
+          <h2>Верстка сайта</h2>
+          <p>Разработка адаптивного SPA-сайта на тему «Космический гид» с использованием React, CSS-модулей и Grid/Flexbox.</p>
+          <span className={styles.arrow}>Перейти к заданию →</span>
+        </Link>
+
+        <Link to="/task2" className={styles.taskCard}>
+          <div className={styles.cardTop}>
+            <span className={styles.taskNumber}>Задание 2</span>
+            <span className={styles.badge}>Вариант 1</span>
+          </div>
+          <h2>Рисунок на CSS</h2>
+          <p>Создание графического изображения (собака на коробке) исключительно средствами стилевой таблицы pic.css.</p>
+          <span className={styles.arrow}>Перейти к заданию →</span>
+        </Link>
+
+        <div className={styles.taskCardDisabled}>
+          <div className={styles.cardTop}>
+            <span className={styles.taskNumber}>Задание 3</span>
+            <span className={styles.badge}>Вариант 1</span>
+          </div>
+          <h2>В разработке</h2>
+          <p>Следующее практическое задание по курсу. Находится в процессе выполнения.</p>
+        </div>
+
+        <div className={styles.taskCardDisabled}>
+          <div className={styles.cardTop}>
+            <span className={styles.taskNumber}>Задание 4</span>
+            <span className={styles.badge}>Вариант 3</span>
+          </div>
+          <h2>В разработке</h2>
+          <p>Следующее практическое задание по курсу. Находится в процессе выполнения.</p>
+        </div>
+
+        <div className={styles.taskCardDisabled}>
+          <div className={styles.cardTop}>
+            <span className={styles.taskNumber}>Задание 5</span>
+            <span className={styles.badge}>Вариант 2</span>
+          </div>
+          <h2>В разработке</h2>
+          <p>Следующее практическое задание по курсу. Находится в процессе выполнения.</p>
+        </div>
+
+      </div>
     </div>
   );
 };

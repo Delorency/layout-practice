@@ -1,0 +1,240 @@
+.pic-container {
+  width: 200px;
+  height: 200px;
+  position: relative;
+  margin: 40px auto;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  overflow: hidden;
+}
+
+/* --- КОРОБКА --- */
+.box-base {
+    position: absolute;
+    bottom: 13px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 68px;
+    height: 9px;
+
+    background: #d96c0b;
+    border-radius: 6px;
+    z-index: 20;
+}
+
+.box {
+    position: absolute;
+    bottom: 20px;
+
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 60px;
+    height: 46px;
+
+    background: linear-gradient(to right, #ea7b1b, #f7983c 50%, #ea7b1b);
+    border-radius: 4px;
+    z-index: 22;
+}
+
+/* --- ЛИНИИ --- */
+.box-lines {
+    position: absolute;
+    top: 8px;
+    left: 12px;
+
+    width: 36px;
+    height: 20px;
+
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+}
+
+.box-line {
+    height: 3.5px;
+    background-color: #a85c1d;
+    border-radius: 2px;
+}
+
+/* --- ТРЕУГОЛЬНИКИ --- */
+.box-triangles {
+    position: absolute;
+    left: 10px;
+    top: 31px;
+
+    width: 42px;
+    height: 9px;
+
+    display: flex;
+    justify-content: space-between;
+}
+
+.box-triangle {
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 11px solid #9e4700; /* Вернул темноватый */
+}
+
+/* --- СОБАКА --- */
+.dog {
+    position: absolute;
+    bottom: 62px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 100px;
+    z-index: 20;
+}
+
+/* --- ГОЛОВА --- */
+.dog-head {
+    position: absolute;
+    top: -3px;
+    left: 8px;
+    width: 25px;
+    height: 45px;
+    background: linear-gradient(to bottom, #cda27c, #8b5a2b);
+    border-radius: 50%;
+    z-index: 25;
+}
+
+/* Морда */
+.dog-snout {
+    position: absolute;
+    top: 10px;
+    left: -25px;
+    width: 32px;
+    height: 22px;
+    background: linear-gradient(to bottom, #e3caa5, #a87a55);
+    border-radius: 15%;
+    z-index: 26;
+    transform: rotate(-10deg);
+}
+
+/* Нос */
+.dog-nose {
+    position: absolute;
+    top: 9px;
+    left: -27px;
+    width: 8px;
+    height: 8px;
+    background-color: #5c3317;
+    border-radius: 50%;
+    z-index: 27;
+}
+
+/* Глаз */
+.dog-eye {
+    position: absolute;
+    top: 5px;
+    left: 4px;
+    width: 6px;
+    height: 6px;
+    background-color: #333333;
+    border-radius: 50%;
+    z-index: 27;
+}
+
+/* Ухо */
+.dog-ear {
+    position: absolute;
+    top: 5px;
+    height: 40px;
+    left: 8px;
+    width: 22px;
+    bottom: 38px;
+    background: radial-gradient(circle at 50% 25%, #dfdcd5 3%, #dfcbb1 20%, #8b5a2b 100%);
+    border-radius: 45%;
+    z-index: 28;
+    box-shadow: -2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* --- ТЕЛО --- */
+.dog-body {
+    position: absolute;
+    bottom: 38px;
+    left: 18px;
+    width: 66px;
+    height: 35px;
+    background: #8b5a2b;
+    border-radius: 50%;
+    z-index: 22;
+}
+
+/* --- НОГИ И СТОПЫ --- */
+.dog-limbs {
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    width: 60px;
+    height: 31px;
+    z-index: 20;
+}
+
+/* Контейнер для ног */
+.dog-legs {
+    position: absolute;
+    bottom: 6px;
+    left: 27px;
+    width: 46px;
+    height: 37px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Сами ноги */
+.dog-leg {
+    bottom: 0;
+    width: 13px;
+    height: 100%;
+    border-radius: 7px;
+}
+
+/* Задняя нога (темная, справа) */
+.dog-leg:first-child {
+    background: radial-gradient(circle at 65% 60%, #e3caa5 5%, #9e6841 60%, #7a4b2a 80%);
+    transform: rotate(10deg);
+    z-index: 21;
+}
+
+/* Передняя нога (светлая, слева) */
+.dog-leg:last-child {
+    background: radial-gradient(circle at 65% 60%, #e3caa5 5%, #9e6841 60%, #7a4b2a 80%);
+    transform: rotate(-14deg);
+    z-index: 21;
+}
+
+/* Контейнер для стоп */
+.dog-paws {
+    position: absolute;
+    bottom: -6px;
+    left: 20px;
+    width: 60px;
+    height: 14px;
+    z-index: 22;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Сами стопы */
+.dog-paw {
+    width: 18px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 20% 10%, #e4dacb 1%, #b59269 30%, #a77754 40%, #7a4b2a 80%)
+}
+
+/* --- ХВОСТ --- */
+.dog-tail {
+    position: absolute;
+    top: 19px;
+    left: 75px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    box-shadow: inset -10px 0 0 0 #8b5a2b;
+    transform: rotate(25deg);
+    z-index: 21;
+}
