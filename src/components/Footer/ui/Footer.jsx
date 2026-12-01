@@ -19,6 +19,7 @@ export const Footer = () => {
           <Link to="/practice">Практика</Link>
           <Link to="/task1">Задание 1</Link>
           <Link to="/task2">Задание 2</Link>
+          <Link to="/task3">Задание 3</Link>
         </div>
 
         <div className={styles.copy}>

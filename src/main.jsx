@@ -9,6 +9,7 @@ import { PlanetsPage } from './pages/Planets';
 import { PracticePage } from './pages/Practice';
 import { Task1Page } from './pages/Task1';
 import { Task2Page } from './pages/Task2';
+import { Task3Page } from './pages/Task3';
 
 import './index.css';
 
@@ -33,6 +34,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
         <Route path="practice" element={<PracticePage />} />
         <Route path="task1" element={<Task1Page />} />
         <Route path="task2" element={<Task2Page />} />
+        <Route path="task3" element={<Task3Page />} />
       </Route>
     </Routes>
   </HashRouter>

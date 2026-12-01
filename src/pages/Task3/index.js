@@ -1,0 +1,1 @@
+export { Task3Page } from './ui/Task3Page';
