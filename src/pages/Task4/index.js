@@ -1,0 +1,1 @@
+export { Task4Page } from './ui/Task4Page';

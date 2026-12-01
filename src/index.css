@@ -13,3 +13,18 @@ body {
   flex-direction: column;
   min-height: 100vh;
 }
+
+/* Классы для 4 задания */
+.class1 {
+  background-color: rgba(192, 132, 252, 0.15);
+  padding: 10px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.class2 {
+  background-color: rgba(251, 191, 36, 0.15);
+  padding: 10px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}

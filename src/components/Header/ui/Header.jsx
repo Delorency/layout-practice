@@ -18,6 +18,7 @@ export const Header = () => {
         <NavLink to="/task1" className={({ isActive }) => isActive ? `${styles.navLink} ${styles.active}` : styles.navLink}>Задание 1</NavLink>
         <NavLink to="/task2" className={({ isActive }) => isActive ? `${styles.navLink} ${styles.active}` : styles.navLink}>Задание 2</NavLink>
         <NavLink to="/task3" className={({ isActive }) => isActive ? `${styles.navLink} ${styles.active}` : styles.navLink}>Задание 3</NavLink>
+        <NavLink to="/task4" className={({ isActive }) => isActive ? `${styles.navLink} ${styles.active}` : styles.navLink}>Задание 4</NavLink>
       </nav>
     </header>
   );
