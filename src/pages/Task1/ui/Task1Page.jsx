@@ -59,13 +59,24 @@ export const Task1Page = () => {
         <div className={styles.linkCard}>
           <h3>Исходный код и хостинг</h3>
           <p>Сайт собран, оптимизирован и выложен на GitHub.</p>
+          
           <a 
             href="https://github.com/Delorency/layout-practice" 
             target="_blank" 
             rel="noreferrer" 
             className={styles.link}
           >
-            Открыть исходники на GitHub  →
+            Открыть исходники на GitHub →
+          </a>
+          
+          <a 
+            href="https://delorency.github.io/layout-practice/" 
+            target="_blank" 
+            rel="noreferrer" 
+            className={styles.link}
+            style={{ marginTop: '10px' }}
+          >
+            Открыть сайт на GitHub Pages →
           </a>
         </div>
         
