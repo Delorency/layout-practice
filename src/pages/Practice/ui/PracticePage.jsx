@@ -50,8 +50,8 @@ export const PracticePage = () => {
             <span className={styles.taskNumber}>Задание 4</span>
             <span className={styles.badge}>Вариант 3</span>
           </div>
-          <h2>Адаптивная верстка</h2>
-          <p>Создание адаптивного интерфейса с использованием медиа-запросов и Flexbox.</p>
+          <h2>Работа с DOM</h2>
+          <p>Демонстрация работы с DOM-деревом на чистом JavaScript. Все три части задания.</p>
           <span className={styles.arrow}>Перейти к заданию →</span>
         </Link>
 
