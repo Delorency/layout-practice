@@ -60,7 +60,7 @@ export const Task1Page = () => {
           <h3>Исходный код и хостинг</h3>
           <p>Сайт собран, оптимизирован и выложен на GitHub.</p>
           <a 
-            href="https://https://github.com/Delorency/layout-practice" 
+            href="https://github.com/Delorency/layout-practice" 
             target="_blank" 
             rel="noreferrer" 
             className={styles.link}
