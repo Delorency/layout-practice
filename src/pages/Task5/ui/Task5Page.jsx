@@ -90,7 +90,7 @@ export const Task5Page = () => {
         <div className={styles.linkCard}>
           <h3>Условие задания</h3>
           <p>Ознакомиться с полным текстом задания можно в электронной среде.</p>
-          <a href="https://dl.spbstu.ru/mod/assign/view.php?id=157079" target="_blank" rel="noreferrer" className={styles.link}>
+          <a href="https://dl.spbstu.ru/mod/assign/view.php?id=175703" target="_blank" rel="noreferrer" className={styles.link}>
             Открыть условие на DL →
           </a>
         </div>

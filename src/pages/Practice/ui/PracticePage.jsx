@@ -55,14 +55,15 @@ export const PracticePage = () => {
           <span className={styles.arrow}>Перейти к заданию →</span>
         </Link>
 
-        <div className={styles.taskCardDisabled}>
+        <Link to="/task5" className={styles.taskCard}>
           <div className={styles.cardTop}>
             <span className={styles.taskNumber}>Задание 5</span>
             <span className={styles.badge}>Вариант 2</span>
           </div>
-          <h2>В разработке</h2>
-          <p>Следующее практическое задание по курсу. Находится в процессе выполнения.</p>
-        </div>
+          <h2>Перетаскивание объектов</h2>
+          <p>Сборка животного из фигур с помощью кастомного Drag & Drop на Pointer Events.</p>
+          <span className={styles.arrow}>Перейти к заданию →</span>
+        </Link>
 
       </div>
     </div>
