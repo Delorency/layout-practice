@@ -16,10 +16,12 @@
   align-items: center;
 }
 
+/* Центрируем контент */
 .heroContent {
   max-width: 900px;
   margin: 0 auto;
   width: 100%;
+  text-align: center;
 }
 
 .eyebrow {
@@ -44,13 +46,15 @@
   line-height: 1.6;
   color: #cbd5e1;
   max-width: 700px;
-  margin-bottom: 40px;
+  margin: 0 auto 40px; /* Центрируем абзац */
 }
 
+/* Центрируем кнопки */
 .actions {
   display: flex;
   gap: 20px;
   align-items: center;
+  justify-content: center;
 }
 
 .button {
@@ -363,7 +367,7 @@
 @media (max-width: 600px) {
   .title { font-size: 36px; }
   .lead { font-size: 17px; }
-  .actions { flex-direction: column; align-items: flex-start; }
+  .actions { flex-direction: column; align-items: center; } /* Оставили по центру на мобилках */
   .sectionTitle { font-size: 32px; }
   .ctaSection { padding: 40px 20px; margin: 0 20px 60px; }
   .ctaTitle { font-size: 28px; }
