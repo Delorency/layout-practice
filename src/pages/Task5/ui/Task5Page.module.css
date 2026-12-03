@@ -1,0 +1,285 @@
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 100px 20px;
+  min-height: 80vh;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #e2e8f0;
+}
+
+.back {
+  display: inline-block;
+  color: #94a3b8;
+  margin-bottom: 40px;
+  transition: color 0.3s;
+  text-decoration: none;
+}
+.back:hover { color: #fbbf24; }
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.eyebrow {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #fbbf24;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-family: Georgia, serif;
+  font-size: 48px;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.subtitle {
+  font-size: 20px;
+  color: #94a3b8;
+  line-height: 1.6;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* --- КОНТЕЙНЕР ПАЗЛА --- */
+.puzzle {
+  position: relative;
+  background: #171224;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 30px;
+  margin-bottom: 40px;
+}
+
+.puzzleIntro {
+  color: #94a3b8;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+/* --- ПАНЕЛЬ УПРАВЛЕНИЯ: КНОПКИ ПО УГЛАМ, СТАТУС ПО ЦЕНТРУ --- */
+.puzzleToolbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.puzzleToolbar [data-rotate] { justify-self: start; }
+.puzzleToolbar [data-reset] { justify-self: end; }
+
+.puzzleToolbar button {
+  background: #f97316;
+  color: #ffffff;
+  border: 1px solid transparent;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.puzzleToolbar button:hover:not([aria-disabled="true"]) {
+  background: #ea580c;
+}
+
+.puzzleToolbar button[aria-disabled="true"] {
+  background: #475569;
+  color: #94a3b8;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.puzzleToolbar [data-reset] {
+  background: transparent;
+  color: #f97316;
+  border-color: #f97316;
+}
+
+.puzzleToolbar button[data-reset]:hover {
+  background: rgba(249, 115, 22, 0.1);
+}
+
+.puzzleStatus {
+  color: #fbbf24;
+  font-weight: 600;
+  font-size: 15px;
+  text-align: center;
+}
+
+/* --- ПОЛЕ И ОБРАЗЕЦ РЯДОМ --- */
+.puzzleStage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 20px;
+  align-items: start;
+}
+
+.puzzleBoard {
+  aspect-ratio: 760 / 440;
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  user-select: none;
+  box-shadow: inset 0 0 0 2px #e2e8f0;
+  /* Контейнер нужен, чтобы детали считались в cqw и масштабировались вместе с полем */
+  container-type: inline-size;
+}
+
+.puzzleLandscape {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.grass {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 30%;
+  background: #f0fdf4;
+  border-radius: 50% 50% 0 0 / 20px 20px 0 0;
+}
+.sun {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  width: 40px;
+  height: 40px;
+  background: #fef08a;
+  border-radius: 50%;
+}
+
+/* --- ОБРАЗЕЦ --- */
+.puzzleExample {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  margin: 0;
+  padding: 10px;
+  text-align: center;
+}
+
+.exampleCat {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 200 / 180;
+  margin: 0 auto;
+}
+
+.puzzleExample figcaption {
+  color: #64748b;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+/* --- ДЕТАЛИ --- */
+.puzzlePiece {
+  background: transparent;
+  border: none;
+  padding: 0;
+  position: absolute;
+  touch-action: none;
+  transform: translate(-50%, -50%); /* Центрируем по координатам */
+  cursor: grab;
+  outline: none;
+  /* 1em = 1px макета поля 760×440: детали масштабируются вместе с полотном */
+  font-size: 0.13158cqw;
+}
+
+.puzzlePiece:active {
+  cursor: grabbing;
+}
+
+/* Размеры контейнеров деталей (в дизайн-пикселях макета поля) */
+.pieceTail { width: 100em; height: 50em; }
+.pieceBody { width: 140em; height: 100em; }
+.pieceHead { width: 105em; height: 100em; }
+.pieceEar { width: 50em; height: 50em; }
+.piecePaw { width: 50em; height: 40em; }
+
+.pieceArt {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Слой, который крутится */
+.puzzlePiece > svg {
+  transform: rotate(var(--piece-angle, 0deg));
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.puzzlePiece[aria-pressed="true"] > svg {
+  filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.8));
+}
+
+/* Спрайт с фигурами деталей */
+.catSprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* --- АНИМАЦИЯ ПОБЕДЫ --- */
+.cat-puzzle-board-complete > .puzzlePiece > svg {
+  animation: cat-hop 600ms ease-in-out infinite;
+}
+.cat-puzzle-board-complete {
+  background-color: #fefce8;
+}
+
+@keyframes cat-hop {
+  0%, 100% { transform: translateY(0) rotate(var(--piece-angle, 0deg)); }
+  50% { transform: translateY(-10em) rotate(var(--piece-angle, 0deg)); }
+}
+
+.puzzleKeyboard {
+  color: #64748b;
+  font-size: 13px;
+  margin-top: 15px;
+  text-align: center;
+}
+
+/* Ссылки */
+.linksSection { margin-top: 40px; }
+.linkCard {
+  background: #171224;
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.linkCard h3 { font-family: Georgia, serif; font-size: 20px; color: #ffffff; margin-bottom: 10px; }
+.linkCard p { font-size: 14px; color: #94a3b8; margin-bottom: 20px; }
+.link {
+  color: #fbbf24; text-decoration: none; font-weight: 600;
+  border-bottom: 1px solid rgba(251, 191, 36, 0.3); padding-bottom: 2px; transition: border-color 0.3s;
+}
+.link:hover { border-color: #fbbf24; }
+
+/* Градации как у остальных заданий: шапка на узких экранах становится выше */
+@media (max-width: 900px) {
+  .container { padding: 60px 20px; }
+  .title { font-size: 38px; }
+  .puzzleStage { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .container { padding: 40px 15px; }
+  .title { font-size: 32px; }
+  .puzzle { padding: 15px; }
+  /* Кнопки по углам больше не помещаются — раскладываем их в столбик */
+  .puzzleToolbar { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .puzzleToolbar [data-rotate] { grid-area: 1 / 1; justify-self: stretch; }
+  .puzzleStatus { grid-area: 2 / 1; }
+  .puzzleToolbar [data-reset] { grid-area: 3 / 1; justify-self: stretch; }
+}
