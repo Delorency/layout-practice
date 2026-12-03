@@ -1,4 +1,5 @@
-import { CAT_PARTS } from './catParts.jsx';
+import styles from './Task5Page.module.css';
+import { CAT_PARTS } from './catParts.js';
 
 const boardWidth = 760;
 const boardHeight = 440;
@@ -58,7 +59,8 @@ export function initializeCatPuzzle(root) {
 
   function renderControls() {
     const finished = groups.length === 1;
-    board.classList.toggle('cat-puzzle-board-complete', finished);
+    // Имя класса берём из CSS-модуля: в разметке он локальный, а не глобальный
+    board.classList.toggle(styles['cat-puzzle-board-complete'], finished);
     const message = finished
       ? 'Кошка собрана! Мяу!'
       : `Соединения: ${pieces.length - groups.length} из ${pieces.length - 1}`;
