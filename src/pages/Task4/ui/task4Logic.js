@@ -55,6 +55,7 @@ const renderTask1 = (container, phrase, clickCount) => {
 const renderTask2 = (container, phrase, clickCount) => {
   const p = document.createElement('p');
   p.className = clickCount % 2 === 0 ? 'class1' : 'class2';
+  p.id = `n-${clickCount - 1}`;
   p.innerHTML = `
     <span class="underlined">n=${clickCount - 1}</span>
     <span class="italic">«${phrase.la}»</span> — ${phrase.ru}
