@@ -9,6 +9,7 @@ export const HomePage = () => {
   return (
     <div className={styles.homeContainer}>
       
+      {/* Hero */}
       <section className={styles.hero}>
         <div className={styles.heroContent}>
           <p className="eyebrow">Галактика Млечный Путь · Солнечная система</p>
@@ -29,6 +30,7 @@ export const HomePage = () => {
         </div>
       </section>
 
+      {/* О Вселенной */}
       <section className={styles.section}>
         <div className={styles.sectionHeading}>
           <p className="eyebrow">Основы мироздания</p>
@@ -58,6 +60,7 @@ export const HomePage = () => {
         </dl>
       </section>
 
+      {/* Объекты */}
       <section className={styles.section}>
         <div className={styles.sectionHeadingSplit}>
           <div>
@@ -96,6 +99,7 @@ export const HomePage = () => {
         </div>
       </section>
 
+      {/* CTA */}
       <section className={styles.ctaSection}>
         <h2 className={`serif ${styles.ctaTitle}`}>Готовы к путешествию?</h2>
         <p className={styles.ctaText}>
@@ -113,6 +117,7 @@ export const HomePage = () => {
         </Link>
       </section>
 
+      {/* О проекте */}
       <aside className={styles.note}>
         <div className={styles.noteContent}>
           <p className="eyebrow">Об учебном проекте</p>

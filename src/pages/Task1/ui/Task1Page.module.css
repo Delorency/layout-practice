@@ -1,5 +1,4 @@
-/* Каркас страницы, шапка, заголовки, блок ссылок и отступы контента — в index.css */
-
+/* Блок */
 .section {
   margin-bottom: 50px;
 }
@@ -8,6 +7,7 @@
   margin-bottom: 25px;
 }
 
+/* Список возможностей */
 .featureList {
   list-style: none;
   padding: 0;
@@ -33,6 +33,7 @@
   color: #ffffff;
 }
 
+/* Статистика */
 .statsGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -63,6 +64,7 @@
   line-height: 1.4;
 }
 
+/* Адаптив */
 @media (max-width: 900px) {
   .statsGrid {
     grid-template-columns: 1fr 1fr;

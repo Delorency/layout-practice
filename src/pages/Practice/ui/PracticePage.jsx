@@ -5,6 +5,7 @@ export const PracticePage = () => {
   return (
     <div className="page">
       
+      {/* Шапка */}
       <section className="page-head">
         <p className="eyebrow">Учебный курс · Веб-разработка</p>
         <h1 className="serif page-title">Практикум</h1>
@@ -14,6 +15,7 @@ export const PracticePage = () => {
         </p>
       </section>
 
+      {/* Задания */}
       <section className={styles.tasksGrid}>
         
         <Link to="/task1" className={`panel ${styles.taskCard}`}>

@@ -6,6 +6,7 @@ export const Task1Page = () => {
     <div className="page">
       <Link to="/practice" className="back-link">← Назад к практикуму</Link>
       
+      {/* Шапка */}
       <section className="page-head">
         <p className="eyebrow">Практикум · Задание 1</p>
         <h1 className="serif page-title">Верстка сайта</h1>
@@ -15,8 +16,9 @@ export const Task1Page = () => {
         </p>
       </section>
       
+      {/* Контент */}
       <section className="panel padded">
-        {/* Блок 1: Что посмотреть */}
+        {/* Возможности */}
         <section className={styles.section}>
           <h2 className={`serif section-title ${styles.sectionTitle}`}>Что реализовано на сайте</h2>
           <ul className={styles.featureList}>
@@ -35,7 +37,7 @@ export const Task1Page = () => {
           </ul>
         </section>
 
-        {/* Блок 2: Статистика (Карточки) */}
+        {/* Статистика */}
         <section className={styles.statsGrid}>
           <div className={styles.statCard}>
             <span className={`serif serif--purple ${styles.statNumber}`}>300+</span>
@@ -55,6 +57,7 @@ export const Task1Page = () => {
           </div>
         </section>
       </section>
+      {/* Ссылки */}
       <section className="links-section links-section--two">
         <div className="link-card">
           <h3>Исходный код и хостинг</h3>

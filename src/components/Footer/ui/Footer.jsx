@@ -6,6 +6,7 @@ export const Footer = () => {
     <footer className={styles.footer}>
       <div className={styles.footerInner}>
         
+        {/* Логотип */}
         <div className={styles.brand}>
           <Link to="/" className={styles.logo}>
             <span className={styles.logoPeak}></span>
@@ -13,6 +14,7 @@ export const Footer = () => {
           </Link>
         </div>
 
+        {/* Ссылки */}
         <div className={styles.links}>
           <Link to="/galaxies">Галактики</Link>
           <Link to="/planets">Планеты</Link>
@@ -24,6 +26,7 @@ export const Footer = () => {
           <Link to="/task5">Задание 5</Link>
         </div>
 
+        {/* Копирайт */}
         <div className={styles.copy}>
           <p>© 2026 Космический гид.</p>
           <p>Учебный проект.</p>

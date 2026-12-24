@@ -1,5 +1,4 @@
-/* Каркас страницы, шапка, заголовки и блок ссылок — в index.css */
-
+/* Раскладка */
 .layout {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -13,7 +12,6 @@
   margin-bottom: 10px;
 }
 
-/* Отступ между блоками заданий */
 .taskBlock + .taskBlock {
   margin-top: 40px;
 }
@@ -25,6 +23,7 @@
   margin-bottom: 20px;
 }
 
+/* Кнопки */
 .buttons {
   display: flex;
   gap: 10px;
@@ -74,6 +73,7 @@
   border-color: #ffffff;
 }
 
+/* Вывод */
 .outputBox, .randBox {
   border: 1px dashed rgba(255, 255, 255, 0.2);
   border-radius: 8px;
@@ -100,9 +100,7 @@
   font-weight: 600;
 }
 
-/* Стили для элементов, создаваемых через JS */
-
-/* Параграфы во 2 задании */
+/* JS-узлы */
 #rand p {
   margin-bottom: 10px;
   padding: 8px;
@@ -110,7 +108,6 @@
   color: var(--color-text-light);
 }
 
-/* Списки в 3 задании */
 #list-3 > li {
   margin-bottom: 15px;
   padding: 10px;
@@ -122,8 +119,7 @@
   margin-top: 8px;
 }
 
-/* Глобальные классы (обязательно :global, так как их добавляет vanilla JS).
-   .class1 и .class2 живут в index.css — здесь только те, что нужны 4 заданию */
+/* :global-классы */
 :global(.underlined) {
   text-decoration: underline;
   margin-right: 10px;
@@ -141,6 +137,7 @@
   font-size: 14px;
 }
 
+/* Адаптив */
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: 1fr;

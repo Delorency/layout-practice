@@ -12,6 +12,7 @@ export const Task4Page = () => {
     <div className="page page--lg">
       <Link to="/practice" className="back-link">← Назад к практикуму</Link>
       
+      {/* Шапка */}
       <section className="page-head">
         <p className="eyebrow">Практикум · Задание 4</p>
         <h1 className="serif page-title">Работа с DOM</h1>
@@ -20,9 +21,10 @@ export const Task4Page = () => {
         </p>
       </section>
       
+      {/* Раскладка */}
       <section className={styles.layout}>
         <section className={`panel padded padded--md ${styles.content}`}>
-          {/* ЗАДАНИЕ 1 */}
+          {/* Задание 1 */}
           <div className={styles.taskBlock}>
             <h2 className="serif">1. Таблица</h2>
             <p className={styles.taskDesc}>Создание новой строки в таблице со случайной фразой.</p>
@@ -43,7 +45,7 @@ export const Task4Page = () => {
             </div>
           </div>
 
-          {/* ЗАДАНИЕ 2 */}
+          {/* Задание 2 */}
           <div className={styles.taskBlock}>
             <h2 className="serif">2. Блок div</h2>
             <p className={styles.taskDesc}>Создание параграфов с нумерацией, курсивом и подчеркиванием.</p>
@@ -58,7 +60,7 @@ export const Task4Page = () => {
           </div>
         </section>
 
-        {/* ЗАДАНИЕ 3 */}
+        {/* Задание 3 */}
         <aside className={`panel padded padded--md ${styles.aside}`}>
           <h2 className="serif">3. Список</h2>
           <p className={styles.taskDesc}>Создание элементов многоуровневого списка.</p>
@@ -73,6 +75,7 @@ export const Task4Page = () => {
         </aside>
       </section>
 
+      {/* Ссылки */}
       <section className="links-section">
         <div className="link-card">
           <h3>Условие задания</h3>

@@ -5,10 +5,12 @@ import { Footer } from './components/Footer';
 function App() {
   return (
     <div>
+      {/* Шапка */}
       <Header />
       <main>
         <Outlet />
       </main>
+      {/* Подвал */}
       <Footer />
     </div>
   );

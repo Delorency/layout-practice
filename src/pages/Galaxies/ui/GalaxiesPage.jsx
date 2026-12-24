@@ -8,6 +8,7 @@ export const GalaxiesPage = () => {
   return (
     <div className="page page--lg">
       
+      {/* Hero */}
       <section className={`page-head page-head--spacious ${styles.hero}`}>
         <p className="eyebrow">Глубокий космос · За пределами Млечного Пути</p>
         <h1 className="serif page-title page-title--xl">Острова<br/>Вселенной</h1>
@@ -17,6 +18,7 @@ export const GalaxiesPage = () => {
         </p>
       </section>
 
+      {/* Статья */}
       <section className={styles.contentSection}>
         <div className={styles.textBlock}>
           <h2 className={`serif section-heading ${styles.sectionTitle}`}>Что такое галактика?</h2>
@@ -43,6 +45,7 @@ export const GalaxiesPage = () => {
         </div>
       </section>
 
+      {/* Карточки */}
       <section className={styles.cardsSection}>
         <h2 className={`serif section-heading ${styles.sectionTitle}`}>Удивительные объекты</h2>
         <div className={styles.cardsGrid}>
@@ -89,6 +92,7 @@ export const GalaxiesPage = () => {
         </div>
       </section>
 
+      {/* Ресурсы */}
       <section className={styles.linksSection}>
         <h2 className={`serif section-heading ${styles.sectionTitle}`}>Полезные ресурсы</h2>
         <ul className={styles.resourceList}>

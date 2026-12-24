@@ -65,6 +65,7 @@ const gasGiants = [
 export const PlanetsPage = () => {
   return (
     <div className="page page--lg">
+      {/* Шапка */}
       <section className="page-head page-head--adaptive">
         <p className="eyebrow">Астрономия · Солнечная система</p>
         <h1 className="serif page-title page-title--xl page-title--tight">Наш космический дом</h1>
@@ -74,6 +75,7 @@ export const PlanetsPage = () => {
         </p>
       </section>
 
+      {/* Земная группа */}
       <section className={styles.sectionHeader}>
         <h2 className={`serif serif--gold section-heading section-heading--md ${styles.sectionTitle}`}>Планеты земной группы</h2>
         <p className={`text-note ${styles.sectionDesc}`}>Скалистые миры, расположенные ближе всего к Солнцу. Они имеют твердую поверхность и относительно небольшие размеры.</p>
@@ -96,6 +98,7 @@ export const PlanetsPage = () => {
         ))}
       </section>
 
+      {/* Гиганты */}
       <section className={`${styles.sectionHeader} ${styles.sectionHeaderSpaced}`}>
         <h2 className={`serif serif--gold section-heading section-heading--md ${styles.sectionTitle}`}>Газовые и ледяные гиганты</h2>
         <p className={`text-note ${styles.sectionDesc}`}>Массивные планеты, состоящие в основном из газов и льдов. Они не имеют твердой поверхности.</p>

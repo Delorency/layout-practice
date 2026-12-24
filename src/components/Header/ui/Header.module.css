@@ -1,3 +1,4 @@
+/* Шапка */
 .header {
   display: flex;
   align-items: center;
@@ -11,6 +12,7 @@
   z-index: 100;
 }
 
+/* Логотип */
 .logo {
   display: flex;
   align-items: center;
@@ -58,6 +60,7 @@
   text-transform: uppercase;
 }
 
+/* Навигация */
 .nav {
   display: flex;
   align-items: center;
@@ -85,6 +88,7 @@
   font-weight: 600;
 }
 
+/* Адаптив */
 @media (max-width: 900px) {
   .header {
     flex-direction: column;

@@ -7,6 +7,7 @@ export const Task2Page = () => {
     <div className="page">
       <Link to="/practice" className="back-link">← Назад к практикуму</Link>
       
+      {/* Шапка */}
       <section className="page-head">
         <p className="eyebrow">Практикум · Задание 2</p>
         <h1 className="serif page-title">Рисунок на CSS</h1>
@@ -16,6 +17,7 @@ export const Task2Page = () => {
         </p>
       </section>
       
+      {/* Контент */}
       <section className={`panel padded ${styles.content}`}>
         <h2 className="serif section-title">Описание работы</h2>
         <p>
@@ -65,6 +67,7 @@ export const Task2Page = () => {
         </div>
       </section>
 
+      {/* Ссылки */}
       <section className="links-section">
         <div className="link-card">
           <h3>Условие задания</h3>

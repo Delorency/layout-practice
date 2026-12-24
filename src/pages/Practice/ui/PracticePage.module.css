@@ -1,11 +1,11 @@
-/* Каркас страницы, шапка и заголовки — в index.css */
-
+/* Сетка */
 .tasksGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 30px;
 }
 
+/* Карточка задания */
 .taskCard {
   padding: 40px;
   text-decoration: none;
@@ -64,6 +64,7 @@
   display: inline-block;
 }
 
+/* Адаптив */
 @media (max-width: 900px) {
   .tasksGrid {
     grid-template-columns: 1fr;

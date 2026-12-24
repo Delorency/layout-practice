@@ -1,16 +1,15 @@
-/* Общие стили (каркас, шапка, заголовки, абзацы, ссылки, поверхности) — в index.css */
-
+/* Hero */
 .hero {
   max-width: 900px;
   margin-left: auto;
   margin-right: auto;
 }
 
-/* Размер и «мобильная» ступень — .section-heading */
 .sectionTitle {
   margin-bottom: 30px;
 }
 
+/* Статья */
 .contentSection {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -19,7 +18,6 @@
   margin-bottom: 120px;
 }
 
-/* Текст — .text-body */
 .textBlock p {
   margin-bottom: 20px;
 }
@@ -29,6 +27,7 @@
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
 }
 
+/* Карточки */
 .cardsSection {
   margin-bottom: 80px;
 }
@@ -58,11 +57,11 @@
   transform: scale(1.05);
 }
 
-/* Размер заголовка — .card-title */
 .cardTitle {
   margin-bottom: 15px;
 }
 
+/* Ресурсы */
 .linksSection {
   margin-top: 80px;
   padding-top: 40px;

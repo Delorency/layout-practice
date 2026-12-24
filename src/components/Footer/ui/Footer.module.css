@@ -1,3 +1,4 @@
+/* Подвал */
 .footer {
   background-color: #0b0914;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
@@ -21,6 +22,7 @@
   align-items: center;
 }
 
+/* Логотип */
 .logo {
   display: flex;
   align-items: center;
@@ -68,6 +70,7 @@
   text-transform: uppercase;
 }
 
+/* Ссылки */
 .links {
   display: flex;
   gap: 20px;
@@ -86,12 +89,14 @@
   color: #fbbf24;
 }
 
+/* Копирайт */
 .copy {
   color: #475569;
   font-size: 13px;
   text-align: right;
 }
 
+/* Адаптив */
 @media (max-width: 900px) {
   .footerInner {
     flex-direction: column;

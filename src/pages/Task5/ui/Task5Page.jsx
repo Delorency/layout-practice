@@ -3,10 +3,6 @@ import { Link } from 'react-router-dom';
 import styles from './Task5Page.module.css';
 import { initializeCatPuzzle } from './task5Logic.js';
 
-/*
-  Разметка статическая: детали и образец перечислены явно, как в обычном HTML.
-  Вся логика пазла (координаты, повороты, перетаскивание) — в task5Logic.js.
-*/
 export const Task5Page = () => {
   const puzzleRef = useRef(null);
 
@@ -20,6 +16,7 @@ export const Task5Page = () => {
     <div className="page page--md">
       <Link to="/practice" className="back-link">← Назад к практикуму</Link>
 
+      {/* Шапка */}
       <section className="page-head page-head--compact">
         <p className="eyebrow">Практикум · Задание 5</p>
         <h1 className="serif page-title">Перетаскивание объектов</h1>
@@ -29,7 +26,7 @@ export const Task5Page = () => {
       </section>
 
       <section className={`panel ${styles.puzzle}`} ref={puzzleRef}>
-        {/* Скрытый спрайт с фигурами деталей: на него ссылаются и полотно, и образец */}
+        {/* Спрайт */}
         <svg className={styles.catSprite} aria-hidden="true" focusable="false">
           <defs>
             <radialGradient id="cat-fur-body" cx="36%" cy="18%" r="92%">
@@ -43,7 +40,7 @@ export const Task5Page = () => {
               <stop offset="1" stopColor="#dc5a0a" />
             </radialGradient>
 
-            {/* Хвост: тянется вправо и приподнимается на кончике */}
+            {/* Хвост */}
             <g id="cat-tail">
               <path
                 d="M-40 -10 C-10 -13 14 -13 26 -16 C36 -19 44 -14 43 -6 C42 2 34 8 22 9 C4 11 -18 11 -40 10 Z"
@@ -51,7 +48,7 @@ export const Task5Page = () => {
               />
             </g>
 
-            {/* Туловище: купол сверху, скруглённый низ */}
+            {/* Туловище */}
             <g id="cat-body">
               <path
                 d="M-60 12 C-60 -20 -33 -40 0 -40 C33 -40 60 -20 60 12 L60 18 Q60 40 38 40 L-38 40 Q-60 40 -60 18 Z"
@@ -59,7 +56,7 @@ export const Task5Page = () => {
               />
             </g>
 
-            {/* Голова: глаза со зрачками, нос и усы */}
+            {/* Голова */}
             <g id="cat-head">
               <ellipse cx="0" cy="0" rx="42.5" ry="40" fill="url(#cat-fur-head)" />
               <ellipse cx="-19.5" cy="-2" rx="8.5" ry="8.5" fill="#22c55e" />
@@ -79,13 +76,13 @@ export const Task5Page = () => {
               />
             </g>
 
-            {/* Ухо: треугольник со скруглёнными углами и внутренней частью */}
+            {/* Ухо */}
             <g id="cat-ear">
               <path d="M0 -13 L12 12 L-12 12 Z" fill="#ea580c" stroke="#ea580c" strokeWidth="4" strokeLinejoin="round" />
               <path d="M0 -5 L5.5 8 L-5.5 8 Z" fill="#f97316" />
             </g>
 
-            {/* Лапка: подушечка */}
+            {/* Лапка */}
             <g id="cat-paw">
               <rect x="-18" y="-11" width="36" height="22" rx="11" fill="url(#cat-fur-body)" />
               <ellipse cx="0" cy="3.5" rx="8" ry="4.5" fill="#fdba74" />
@@ -119,7 +116,7 @@ export const Task5Page = () => {
               <div className={styles.sun}></div>
             </div>
 
-            {/* Детали кота: координаты и повороты задаёт task5Logic.js */}
+            {/* Детали */}
             <button
               className={styles.puzzlePiece + ' ' + styles.pieceTail}
               type="button"
@@ -199,7 +196,7 @@ export const Task5Page = () => {
           </div>
 
           <figure className={styles.puzzleExample}>
-            {/* Образец: те же фигуры, расставленные по своим местам */}
+            {/* Образец */}
             <svg
               className={styles.exampleCat}
               viewBox="-68 -123 200 180"
@@ -222,6 +219,7 @@ export const Task5Page = () => {
         </p>
       </section>
 
+      {/* Ссылки */}
       <section className="links-section">
         <div className="link-card">
           <h3>Условие задания</h3>
