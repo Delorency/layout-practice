@@ -21,7 +21,7 @@ export const Task4Page = () => {
       </section>
       
       <section className={styles.layout}>
-        <section className={`panel ${styles.content}`}>
+        <section className={`panel padded padded--md ${styles.content}`}>
           {/* ЗАДАНИЕ 1 */}
           <div className={styles.taskBlock}>
             <h2 className="serif">1. Таблица</h2>
@@ -44,7 +44,7 @@ export const Task4Page = () => {
           </div>
 
           {/* ЗАДАНИЕ 2 */}
-          <div className={styles.taskBlock} style={{ marginTop: '40px' }}>
+          <div className={styles.taskBlock}>
             <h2 className="serif">2. Блок div</h2>
             <p className={styles.taskDesc}>Создание параграфов с нумерацией, курсивом и подчеркиванием.</p>
             
@@ -59,7 +59,7 @@ export const Task4Page = () => {
         </section>
 
         {/* ЗАДАНИЕ 3 */}
-        <aside className={`panel ${styles.aside}`}>
+        <aside className={`panel padded padded--md ${styles.aside}`}>
           <h2 className="serif">3. Список</h2>
           <p className={styles.taskDesc}>Создание элементов многоуровневого списка.</p>
           
@@ -69,7 +69,7 @@ export const Task4Page = () => {
             <button id="btn-reset-3" className={styles.btnReset}>Заново</button>
           </div>
 
-          <ol id="list-3" className={styles.nestedList}></ol>
+          <ol id="list-3"></ol>
         </aside>
       </section>
 

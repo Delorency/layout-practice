@@ -15,7 +15,7 @@ export const Task1Page = () => {
         </p>
       </section>
       
-      <section className={`panel ${styles.content}`}>
+      <section className="panel padded">
         {/* Блок 1: Что посмотреть */}
         <section className={styles.section}>
           <h2 className={`serif section-title ${styles.sectionTitle}`}>Что реализовано на сайте</h2>
@@ -74,7 +74,6 @@ export const Task1Page = () => {
             target="_blank" 
             rel="noreferrer" 
             className="link"
-            style={{ marginTop: '10px' }}
           >
             Открыть сайт на GitHub Pages →
           </a>

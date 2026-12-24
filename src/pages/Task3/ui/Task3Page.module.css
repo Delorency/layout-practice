@@ -1,8 +1,4 @@
-/* Каркас страницы, шапка, заголовки и блок ссылок — в index.css */
-
-.content {
-  padding: 50px;
-}
+/* Каркас страницы, шапка, заголовки, блок ссылок и отступы контента — в index.css */
 
 .content h2 {
   margin-top: 30px;
@@ -147,16 +143,4 @@
 @keyframes growUp {
   0% { transform: translateX(-35px) scale(1); }
   100% { transform: translateX(-35px) scale(2); }
-}
-
-@media (max-width: 900px) {
-  .content {
-    padding: 30px;
-  }
-}
-
-@media (max-width: 600px) {
-  .content {
-    padding: 20px;
-  }
 }

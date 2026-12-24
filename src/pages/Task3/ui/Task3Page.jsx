@@ -17,7 +17,7 @@ export const Task3Page = () => {
         </p>
       </section>
       
-      <section className={`panel ${styles.content}`}>
+      <section className={`panel padded ${styles.content}`}>
         <h2 className="serif section-title">Описание работы</h2>
         <p>
           Наведите курсор на сцену, чтобы увидеть, как лягушка подползает к персонажу. 

@@ -8,7 +8,7 @@
 }
 
 .hero {
-  background-image: linear-gradient(rgba(11, 9, 20, 0.6), rgba(11, 9, 20, 0.95)), var(--bg-image);
+  background-image: linear-gradient(rgba(11, 9, 20, 0.6), rgba(11, 9, 20, 0.95)), url('../../../assets/space.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -78,6 +78,12 @@
 /* Размер заголовка — .section-heading */
 .sectionTitle {
   margin-bottom: 20px;
+}
+
+/* Вводный абзац под заголовком раздела */
+.sectionLead {
+  max-width: 800px;
+  margin-bottom: 40px;
 }
 
 .timeline {

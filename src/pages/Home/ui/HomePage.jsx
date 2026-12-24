@@ -9,7 +9,7 @@ export const HomePage = () => {
   return (
     <div className={styles.homeContainer}>
       
-      <section className={styles.hero} style={{ '--bg-image': `url(${spaceImg})` }}>
+      <section className={styles.hero}>
         <div className={styles.heroContent}>
           <p className="eyebrow">Галактика Млечный Путь · Солнечная система</p>
           <h1 className="serif page-title page-title--xl">Космос.<br/>Между звездами и планетами.</h1>
@@ -66,7 +66,7 @@ export const HomePage = () => {
           </div>
           <Link to="/galaxies" className="link link--plain">Все галактики →</Link>
         </div>
-        <p className="text-lead" style={{ marginBottom: '40px', maxWidth: '800px' }}>
+        <p className={`text-lead ${styles.sectionLead}`}>
           Галактики, звезды и планеты — это не просто безмолвные камни в пустоте. 
           Каждый объект во Вселенной уникален и хранит свою историю, полную загадок и открытий.
         </p>

@@ -6,6 +6,11 @@
   padding-bottom: 20px;
 }
 
+/* Вторая шапка раздела — с отступом от предыдущего блока */
+.sectionHeaderSpaced {
+  margin-top: 100px;
+}
+
 /* Размер заголовка — .section-heading--md */
 .sectionTitle {
   margin-bottom: 15px;

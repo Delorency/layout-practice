@@ -1,8 +1,4 @@
-/* Каркас страницы, шапка, заголовки и блок ссылок — в index.css */
-
-.content {
-  padding: 50px;
-}
+/* Каркас страницы, шапка, заголовки, блок ссылок и отступы контента — в index.css */
 
 .content h2 {
   margin-top: 30px;
@@ -26,16 +22,4 @@
   border-radius: 4px;
   color: var(--color-accent-alt);
   font-family: monospace;
-}
-
-@media (max-width: 900px) {
-  .content {
-    padding: 30px;
-  }
-}
-
-@media (max-width: 600px) {
-  .content {
-    padding: 20px;
-  }
 }

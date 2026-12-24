@@ -235,6 +235,20 @@ body {
   border-radius: 12px;
 }
 
+/* --- Внутренние отступы контентных блоков ---
+   Одна шкала на все страницы: 50/40/30 → 30 → 20 px. */
+.padded {
+  padding: 50px;
+}
+
+.padded--md {
+  padding: 40px;
+}
+
+.padded--sm {
+  padding: 30px;
+}
+
 /* --- Изображения: рамка 4:3 и заполнение --- */
 .image-frame {
   width: 100%;
@@ -307,6 +321,11 @@ body {
   align-self: flex-start;
 }
 
+/* Вторая ссылка в карточке — с отступом от первой */
+.link-card .link + .link {
+  margin-top: 10px;
+}
+
 /* --- Классы для 4 задания (их добавляет обычный JS) --- */
 .class1 {
   background-color: rgba(192, 132, 252, 0.15);
@@ -345,6 +364,11 @@ body {
   .links-section--two {
     grid-template-columns: 1fr;
   }
+
+  .padded,
+  .padded--md {
+    padding: 30px;
+  }
 }
 
 @media (max-width: 600px) {
@@ -381,6 +405,12 @@ body {
   }
 
   .link-card {
+    padding: 20px;
+  }
+
+  .padded,
+  .padded--md,
+  .padded--sm {
     padding: 20px;
   }
 }

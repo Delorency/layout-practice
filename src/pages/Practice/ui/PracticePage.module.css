@@ -19,13 +19,6 @@
   border-color: rgba(251, 191, 36, 0.4);
 }
 
-.taskCardDisabled {
-  padding: 40px;
-  display: flex;
-  flex-direction: column;
-  opacity: 0.5;
-}
-
 .cardTop {
   display: flex;
   justify-content: space-between;
@@ -51,14 +44,12 @@
   border: 1px solid rgba(251, 191, 36, 0.2);
 }
 
-.taskCard h2,
-.taskCardDisabled h2 {
+.taskCard h2 {
   font-size: 24px;
   margin-bottom: 15px;
 }
 
-.taskCard p,
-.taskCardDisabled p {
+.taskCard p {
   color: var(--color-text-muted);
   line-height: 1.6;
   font-size: 15px;
@@ -80,13 +71,11 @@
 }
 
 @media (max-width: 600px) {
-  .taskCard,
-  .taskCardDisabled {
+  .taskCard {
     padding: 25px;
   }
 
-  .taskCard h2,
-  .taskCardDisabled h2 {
+  .taskCard h2 {
     font-size: 22px;
   }
 }

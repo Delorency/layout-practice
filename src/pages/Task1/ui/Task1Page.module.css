@@ -1,8 +1,4 @@
-/* Каркас страницы, шапка, заголовки и блок ссылок — в index.css */
-
-.content {
-  padding: 50px;
-}
+/* Каркас страницы, шапка, заголовки, блок ссылок и отступы контента — в index.css */
 
 .section {
   margin-bottom: 50px;
@@ -68,20 +64,12 @@
 }
 
 @media (max-width: 900px) {
-  .content {
-    padding: 30px;
-  }
-
   .statsGrid {
     grid-template-columns: 1fr 1fr;
   }
 }
 
 @media (max-width: 600px) {
-  .content {
-    padding: 20px;
-  }
-
   .statsGrid {
     grid-template-columns: 1fr;
   }

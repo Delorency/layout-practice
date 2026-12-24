@@ -1,4 +1,4 @@
-export const phrasesData = [
+const phrasesData = [
   { la: "Consuetudo est altera natura", ru: "Привычка - вторая натура" },
   { la: "Nota bene", ru: "Заметьте хорошо!" },
   { la: "Nulla calamitas sola", ru: "Беда не приходит одна" },

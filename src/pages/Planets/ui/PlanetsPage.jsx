@@ -96,7 +96,7 @@ export const PlanetsPage = () => {
         ))}
       </section>
 
-      <section className={styles.sectionHeader} style={{ marginTop: '100px' }}>
+      <section className={`${styles.sectionHeader} ${styles.sectionHeaderSpaced}`}>
         <h2 className={`serif serif--gold section-heading section-heading--md ${styles.sectionTitle}`}>Газовые и ледяные гиганты</h2>
         <p className={`text-note ${styles.sectionDesc}`}>Массивные планеты, состоящие в основном из газов и льдов. Они не имеют твердой поверхности.</p>
       </section>

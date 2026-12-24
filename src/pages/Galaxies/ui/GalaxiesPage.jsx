@@ -51,7 +51,7 @@ export const GalaxiesPage = () => {
             <div className="image-frame">
               <img src={galaxyImg} alt="Млечный Путь" className={`image-cover ${styles.cardImage}`} />
             </div>
-            <div className={styles.cardContent}>
+            <div className="padded padded--sm">
               <h3 className={`serif card-title ${styles.cardTitle}`}>Млечный Путь</h3>
               <p className="text-small">
                 Наш космический дом. Спиральная галактика с перемычкой, диаметром около 100 000 световых лет. 
@@ -64,7 +64,7 @@ export const GalaxiesPage = () => {
             <div className="image-frame">
               <img src={nebulaImg} alt="Туманность" className={`image-cover ${styles.cardImage}`} />
             </div>
-            <div className={styles.cardContent}>
+            <div className="padded padded--sm">
               <h3 className={`serif card-title ${styles.cardTitle}`}>Туманности</h3>
               <p className="text-small">
                 Облака межзвездного газа и пыли. Именно в них рождаются новые звезды. 
@@ -77,7 +77,7 @@ export const GalaxiesPage = () => {
             <div className="image-frame">
               <img src={blackholeImg} alt="Черная дыра" className={`image-cover ${styles.cardImage}`} />
             </div>
-            <div className={styles.cardContent}>
+            <div className="padded padded--sm">
               <h3 className={`serif card-title ${styles.cardTitle}`}>Черные дыры</h3>
               <p className="text-small">
                 Объекты с настолько сильной гравитацией, что их не может покинуть даже свет. 
