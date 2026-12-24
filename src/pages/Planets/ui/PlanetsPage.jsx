@@ -64,44 +64,44 @@ const gasGiants = [
 
 export const PlanetsPage = () => {
   return (
-    <div className={styles.container}>
-      <div className={styles.header}>
-        <p className={styles.eyebrow}>Астрономия · Солнечная система</p>
-        <h1 className={styles.title}>Наш космический дом</h1>
-        <p className={styles.subtitle}>
+    <div className="page page--lg">
+      <section className="page-head page-head--adaptive">
+        <p className="eyebrow">Астрономия · Солнечная система</p>
+        <h1 className="serif page-title page-title--xl page-title--tight">Наш космический дом</h1>
+        <p className="page-subtitle page-subtitle--light page-subtitle--wide">
           Восемь уникальных миров, вращающихся вокруг нашей звезды. 
           От раскаленных скалистых пустынь до ледяных газовых гигантов, каждый из них таит в себе удивительные загадки.
         </p>
-      </div>
+      </section>
 
-      <div className={styles.sectionHeader}>
-        <h2 className={styles.sectionTitle}>Планеты земной группы</h2>
-        <p className={styles.sectionDesc}>Скалистые миры, расположенные ближе всего к Солнцу. Они имеют твердую поверхность и относительно небольшие размеры.</p>
-      </div>
+      <section className={styles.sectionHeader}>
+        <h2 className={`serif serif--gold section-heading section-heading--md ${styles.sectionTitle}`}>Планеты земной группы</h2>
+        <p className={`text-note ${styles.sectionDesc}`}>Скалистые миры, расположенные ближе всего к Солнцу. Они имеют твердую поверхность и относительно небольшие размеры.</p>
+      </section>
 
-      <div className={styles.terrestrialList}>
+      <section className={styles.terrestrialList}>
         {terrestrialPlanets.map((planet, index) => (
           <div key={planet.name} className={`${styles.terrestrialItem} ${index % 2 !== 0 ? styles.reverse : ''}`}>
             <div className={styles.imageBox}>
               <img src={planet.image} alt={planet.name} />
             </div>
             <div className={styles.textBox}>
-              <h3>{planet.name}</h3>
-              <p>{planet.text}</p>
+              <h3 className="serif card-title card-title--2xl">{planet.name}</h3>
+              <p className="text-body text--light">{planet.text}</p>
               <ul className={styles.factsList}>
                 {planet.facts.map(fact => <li key={fact}>{fact}</li>)}
               </ul>
             </div>
           </div>
         ))}
-      </div>
+      </section>
 
-      <div className={styles.sectionHeader} style={{ marginTop: '100px' }}>
-        <h2 className={styles.sectionTitle}>Газовые и ледяные гиганты</h2>
-        <p className={styles.sectionDesc}>Массивные планеты, состоящие в основном из газов и льдов. Они не имеют твердой поверхности.</p>
-      </div>
+      <section className={styles.sectionHeader} style={{ marginTop: '100px' }}>
+        <h2 className={`serif serif--gold section-heading section-heading--md ${styles.sectionTitle}`}>Газовые и ледяные гиганты</h2>
+        <p className={`text-note ${styles.sectionDesc}`}>Массивные планеты, состоящие в основном из газов и льдов. Они не имеют твердой поверхности.</p>
+      </section>
 
-      <div className={styles.giantsGrid}>
+      <section className={styles.giantsGrid}>
         {gasGiants.map(planet => (
           <div key={planet.name} className={styles.giantCard}>
             <div className={styles.giantGlow}></div>
@@ -109,15 +109,15 @@ export const PlanetsPage = () => {
               <img src={planet.image} alt={planet.name} />
             </div>
             <div className={styles.giantContent}>
-              <h3>{planet.name}</h3>
-              <p>{planet.text}</p>
+              <h3 className="serif card-title card-title--lg">{planet.name}</h3>
+              <p className="text-small">{planet.text}</p>
               <div className={styles.giantFacts}>
                 {planet.facts.map(fact => <span key={fact}>{fact}</span>)}
               </div>
             </div>
           </div>
         ))}
-      </div>
+      </section>
     </div>
   );
 };

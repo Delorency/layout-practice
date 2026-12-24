@@ -4,20 +4,20 @@ import './pic.css';
 
 export const Task2Page = () => {
   return (
-    <div className={styles.container}>
-      <Link to="/practice" className={styles.back}>← Назад к практикуму</Link>
+    <div className="page">
+      <Link to="/practice" className="back-link">← Назад к практикуму</Link>
       
-      <div className={styles.header}>
-        <p className={styles.eyebrow}>Практикум · Задание 2</p>
-        <h1 className={styles.title}>Рисунок на CSS</h1>
-        <p className={styles.subtitle}>
+      <section className="page-head">
+        <p className="eyebrow">Практикум · Задание 2</p>
+        <h1 className="serif page-title">Рисунок на CSS</h1>
+        <p className="page-subtitle">
           Создание графического изображения собаки на коробке исключительно 
           средствами каскадных таблиц стилей.
         </p>
-      </div>
+      </section>
       
-      <div className={styles.content}>
-        <h2>Описание работы</h2>
+      <section className={`panel ${styles.content}`}>
+        <h2 className="serif section-title">Описание работы</h2>
         <p>
           В рамках задания необходимо было создать рисунок с помощью стилевой таблицы <code>pic.css</code>. 
           Базовый размер рисунка — 200х200 пикселей. Изображение размещено в контентной части страницы.
@@ -63,17 +63,17 @@ export const Task2Page = () => {
             <div className="dog-tail"></div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <section className={styles.linksSection}>
-        <div className={styles.linkCard}>
+      <section className="links-section">
+        <div className="link-card">
           <h3>Условие задания</h3>
           <p>Ознакомиться с полным текстом задания можно в электронной среде.</p>
           <a 
             href="https://dl.spbstu.ru/mod/assign/view.php?id=157030" 
             target="_blank" 
             rel="noreferrer" 
-            className={styles.link}
+            className="link"
           >
             Открыть условие на DL →
           </a>

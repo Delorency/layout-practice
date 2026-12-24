@@ -1,7 +1,9 @@
+/* Надзаголовки, заголовки, абзацы, ссылки и рамки изображений — в index.css */
+
 .homeContainer {
-  font-family: system-ui, -apple-system, sans-serif;
-  color: #e2e8f0;
-  background-color: #0b0914;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background-color: var(--color-bg);
   min-height: 100vh;
 }
 
@@ -24,31 +26,6 @@
   text-align: center;
 }
 
-.eyebrow {
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: #fbbf24;
-  font-weight: 600;
-  margin-bottom: 20px;
-}
-
-.title {
-  font-size: 64px;
-  font-family: Georgia, serif;
-  color: #ffffff;
-  margin-bottom: 30px;
-  line-height: 1.1;
-}
-
-.lead {
-  font-size: 20px;
-  line-height: 1.6;
-  color: #cbd5e1;
-  max-width: 700px;
-  margin: 0 auto 40px; /* Центрируем абзац */
-}
-
 /* Центрируем кнопки */
 .actions {
   display: flex;
@@ -59,8 +36,8 @@
 
 .button {
   display: inline-block;
-  background-color: #fbbf24;
-  color: #0b0914;
+  background-color: var(--color-accent);
+  color: var(--color-bg);
   padding: 16px 32px;
   text-decoration: none;
   border-radius: 4px;
@@ -70,7 +47,7 @@
 }
 
 .button:hover {
-  background-color: #fcd34d;
+  background-color: var(--color-accent-hover);
 }
 
 .secondary {
@@ -98,63 +75,37 @@
   text-align: center;
 }
 
+/* Размер заголовка — .section-heading */
 .sectionTitle {
-  font-family: Georgia, serif;
-  font-size: 42px;
-  color: #ffffff;
   margin-bottom: 20px;
-}
-
-.sectionText {
-  font-size: 18px;
-  line-height: 1.7;
-  color: #94a3b8;
-}
-
-.link {
-  color: #fbbf24;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(251, 191, 36, 0.3);
-  padding-bottom: 2px;
-  transition: border-color 0.3s;
-  font-size: 16px;
-}
-
-.link:hover {
-  border-color: #fbbf24;
 }
 
 .timeline {
   max-width: 800px;
   margin: 0 auto;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--color-border-strong);
 }
 
 .timelineItem {
   display: flex;
   padding: 30px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--color-border-strong);
 }
 
 .timelineItem dt {
   flex: 0 0 250px;
   font-size: 24px;
-  color: #ffffff;
-  font-family: Georgia, serif;
 }
 
 .timelineItem dt span {
-  color: #fbbf24;
+  color: var(--color-accent);
   font-size: 36px;
   font-weight: bold;
   margin-right: 10px;
 }
 
+/* Текст описания — .text-note */
 .timelineItem dd {
-  color: #94a3b8;
-  font-size: 17px;
-  line-height: 1.6;
-  margin: 0;
   padding-top: 8px;
 }
 
@@ -163,7 +114,7 @@
   justify-content: space-between;
   align-items: flex-end;
   margin-bottom: 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--color-border-strong);
   padding-bottom: 20px;
 }
 
@@ -173,30 +124,16 @@
   gap: 40px;
 }
 
+/* Размер заголовка — .card-title */
 .card h3 {
-  font-family: Georgia, serif;
-  font-size: 24px;
-  color: #ffffff;
   margin: 20px 0 10px;
 }
 
-.card p {
-  color: #94a3b8;
-  line-height: 1.6;
-  font-size: 16px;
-}
-
 .imageWrapper {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
   border-radius: 4px;
 }
 
 .cardImage {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
   transition: transform 0.5s;
 }
 
@@ -228,10 +165,9 @@
   pointer-events: none;
 }
 
+/* У этого заголовка своя «мобильная» ступень размера, поэтому он локальный */
 .ctaTitle {
-  font-family: Georgia, serif;
   font-size: 36px;
-  color: #ffffff;
   margin-bottom: 15px;
   position: relative;
   z-index: 1;
@@ -239,7 +175,7 @@
 
 .ctaText {
   font-size: 17px;
-  color: #d8b4fe;
+  color: var(--color-accent-alt-soft);
   line-height: 1.6;
   margin-bottom: 30px;
   max-width: 600px;
@@ -251,8 +187,8 @@
 
 .ctaButton {
   display: inline-block;
-  background-color: #c084fc;
-  color: #0b0914;
+  background-color: var(--color-accent-alt);
+  color: var(--color-bg);
   padding: 16px 40px;
   text-decoration: none;
   border-radius: 4px;
@@ -279,7 +215,7 @@
 }
 
 .ctaList li {
-  color: #d8b4fe;
+  color: var(--color-accent-alt-soft);
   font-size: 16px;
   line-height: 1.6;
   margin-bottom: 10px;
@@ -291,16 +227,16 @@
   content: "✦";
   position: absolute;
   left: 0;
-  color: #fbbf24;
+  color: var(--color-accent);
 }
 
 .note {
-  background: #171224;
+  background: var(--color-surface);
   max-width: 1000px;
   margin: 0 auto 120px;
   padding: 60px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border);
   display: flex;
   align-items: center;
   gap: 60px;
@@ -311,17 +247,13 @@
   text-align: left;
 }
 
+/* Размер заголовка — .card-title--xl */
 .note h2 {
-  font-family: Georgia, serif;
-  font-size: 36px;
-  color: #ffffff;
   margin-bottom: 20px;
 }
 
+/* Текст — .text-body */
 .note p {
-  color: #94a3b8;
-  line-height: 1.8;
-  font-size: 17px;
   margin-bottom: 30px;
 }
 
@@ -340,24 +272,23 @@
 }
 
 @media (max-width: 900px) {
-  .title { font-size: 48px; }
   .cards { grid-template-columns: 1fr; gap: 40px; }
   .timelineItem { flex-direction: column; gap: 10px; }
   .timelineItem dt { flex: none; }
   .sectionHeadingSplit { flex-direction: column; align-items: flex-start; gap: 20px; }
-  
+
   .sectionHeading {
     text-align: left;
   }
-  
+
   .hero {
-    padding: 100px 20px; 
+    padding: 100px 20px;
   }
 
-  .note { 
-    flex-direction: column; 
-    padding: 40px 20px; 
-    margin: 0 20px 80px; 
+  .note {
+    flex-direction: column;
+    padding: 40px 20px;
+    margin: 0 20px 80px;
   }
   .noteImageWrapper {
     margin-top: 20px;
@@ -365,13 +296,10 @@
 }
 
 @media (max-width: 600px) {
-  .title { font-size: 36px; }
-  .lead { font-size: 17px; }
   .actions { flex-direction: column; align-items: center; } /* Оставили по центру на мобилках */
-  .sectionTitle { font-size: 32px; }
   .ctaSection { padding: 40px 20px; margin: 0 20px 60px; }
   .ctaTitle { font-size: 28px; }
-  
+
   .hero {
     padding-top: 60px;
     padding-bottom: 60px;

@@ -1,62 +1,14 @@
-.container {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 100px 20px;
-  min-height: 80vh;
-  font-family: system-ui, -apple-system, sans-serif;
-  color: #e2e8f0;
-}
-
-.back {
-  display: inline-block;
-  color: #94a3b8;
-  margin-bottom: 40px;
-  transition: color 0.3s;
-  text-decoration: none;
-}
-.back:hover { color: #fbbf24; }
-
-.header {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.eyebrow {
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: #fbbf24;
-  font-weight: 600;
-  margin-bottom: 20px;
-}
-
-.title {
-  font-family: Georgia, serif;
-  font-size: 48px;
-  color: #ffffff;
-  margin-bottom: 20px;
-}
-
-.subtitle {
-  font-size: 20px;
-  color: #94a3b8;
-  line-height: 1.6;
-  max-width: 700px;
-  margin: 0 auto;
-}
+/* Каркас страницы, шапка, заголовки и блок ссылок — в index.css */
 
 /* --- КОНТЕЙНЕР ПАЗЛА --- */
 .puzzle {
   position: relative;
-  background: #171224;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 16px;
   padding: 30px;
   margin-bottom: 40px;
 }
 
 .puzzleIntro {
-  color: #94a3b8;
+  color: var(--color-text-muted);
   line-height: 1.6;
   margin: 0 0 20px;
 }
@@ -92,7 +44,7 @@
 
 .puzzleToolbar button[aria-disabled="true"] {
   background: #475569;
-  color: #94a3b8;
+  color: var(--color-text-muted);
   cursor: not-allowed;
   opacity: 0.5;
 }
@@ -108,7 +60,7 @@
 }
 
 .puzzleStatus {
-  color: #fbbf24;
+  color: var(--color-accent);
   font-weight: 600;
   font-size: 15px;
   text-align: center;
@@ -250,32 +202,12 @@
   text-align: center;
 }
 
-/* Ссылки */
-.linksSection { margin-top: 40px; }
-.linkCard {
-  background: #171224;
-  padding: 30px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-.linkCard h3 { font-family: Georgia, serif; font-size: 20px; color: #ffffff; margin-bottom: 10px; }
-.linkCard p { font-size: 14px; color: #94a3b8; margin-bottom: 20px; }
-.link {
-  color: #fbbf24; text-decoration: none; font-weight: 600;
-  border-bottom: 1px solid rgba(251, 191, 36, 0.3); padding-bottom: 2px; transition: border-color 0.3s;
-}
-.link:hover { border-color: #fbbf24; }
-
 /* Градации как у остальных заданий: шапка на узких экранах становится выше */
 @media (max-width: 900px) {
-  .container { padding: 60px 20px; }
-  .title { font-size: 38px; }
   .puzzleStage { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 600px) {
-  .container { padding: 40px 15px; }
-  .title { font-size: 32px; }
   .puzzle { padding: 15px; }
   /* Кнопки по углам больше не помещаются — раскладываем их в столбик */
   .puzzleToolbar { grid-template-columns: minmax(0, 1fr); gap: 8px; }

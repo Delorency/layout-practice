@@ -1,52 +1,4 @@
-.container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 100px 20px;
-  min-height: 80vh;
-  font-family: system-ui, -apple-system, sans-serif;
-  color: #e2e8f0;
-}
-
-.back {
-  display: inline-block;
-  color: #94a3b8;
-  margin-bottom: 40px;
-  transition: color 0.3s;
-  text-decoration: none;
-}
-
-.back:hover {
-  color: #fbbf24;
-}
-
-.header {
-  text-align: center;
-  margin-bottom: 60px;
-}
-
-.eyebrow {
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: #fbbf24;
-  font-weight: 600;
-  margin-bottom: 20px;
-}
-
-.title {
-  font-family: Georgia, serif;
-  font-size: 48px;
-  color: #ffffff;
-  margin-bottom: 20px;
-}
-
-.subtitle {
-  font-size: 20px;
-  color: #94a3b8;
-  line-height: 1.6;
-  max-width: 700px;
-  margin: 0 auto;
-}
+/* Каркас страницы, шапка, заголовки и блок ссылок — в index.css */
 
 .layout {
   display: grid;
@@ -55,22 +7,19 @@
   margin-bottom: 40px;
 }
 
-.content, .aside {
-  background: #171224;
+.content,
+.aside {
   padding: 40px;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.content h2, .aside h2 {
-  font-family: Georgia, serif;
+.content h2,
+.aside h2 {
   font-size: 26px;
-  color: #ffffff;
   margin-bottom: 10px;
 }
 
 .taskDesc {
-  color: #94a3b8;
+  color: var(--color-text-muted);
   font-size: 15px;
   line-height: 1.5;
   margin-bottom: 20px;
@@ -94,8 +43,8 @@
 }
 
 .btnPrimary {
-  background: #c084fc;
-  color: #0b0914;
+  background: var(--color-accent-alt);
+  color: var(--color-bg);
   border: none;
 }
 
@@ -105,8 +54,8 @@
 
 .btnSecondary {
   background: transparent;
-  color: #fbbf24;
-  border: 1px solid #fbbf24;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
 }
 
 .btnSecondary:hover {
@@ -115,8 +64,8 @@
 
 .btnReset {
   background: transparent;
-  color: #94a3b8;
-  border: 1px solid #94a3b8;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-text-muted);
 }
 
 .btnReset:hover {
@@ -139,15 +88,15 @@
 }
 
 .table th, .table td {
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--color-border-strong);
   padding: 10px;
   text-align: left;
-  color: #cbd5e1;
+  color: var(--color-text-light);
 }
 
 .table th {
-  background: rgba(255, 255, 255, 0.05);
-  color: #fbbf24;
+  background: var(--color-border);
+  color: var(--color-accent);
   font-weight: 600;
 }
 
@@ -158,7 +107,7 @@
   margin-bottom: 10px;
   padding: 8px;
   border-radius: 6px;
-  color: #cbd5e1;
+  color: var(--color-text-light);
 }
 
 /* Списки в 3 задании */
@@ -173,90 +122,28 @@
   margin-top: 8px;
 }
 
-/* Глобальные классы (обязательно :global, так как их добавляет vanilla JS) */
-:global(.class1) {
-  background-color: rgba(192, 132, 252, 0.15);
-  transition: background-color 0.3s ease;
-}
-
-:global(.class2) {
-  background-color: rgba(251, 191, 36, 0.15);
-  transition: background-color 0.3s ease;
-}
-
+/* Глобальные классы (обязательно :global, так как их добавляет vanilla JS).
+   .class1 и .class2 живут в index.css — здесь только те, что нужны 4 заданию */
 :global(.underlined) {
   text-decoration: underline;
   margin-right: 10px;
-  color: #94a3b8;
+  color: var(--color-text-muted);
 }
 
 :global(.italic) {
   font-style: italic;
   font-weight: inherit;
-  color: #fbbf24;
+  color: var(--color-accent);
 }
 
 :global(.russian) {
-  color: #94a3b8;
+  color: var(--color-text-muted);
   font-size: 14px;
-}
-
-/* Ссылки */
-.linksSection {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-  margin-top: 40px;
-}
-
-.linkCard {
-  background: #171224;
-  padding: 30px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  display: flex;
-  flex-direction: column;
-}
-
-.linkCard h3 {
-  font-family: Georgia, serif;
-  font-size: 20px;
-  color: #ffffff;
-  margin-bottom: 10px;
-}
-
-.linkCard p {
-  font-size: 14px;
-  color: #94a3b8;
-  margin-bottom: 20px;
-  line-height: 1.5;
-  flex-grow: 1;
-}
-
-.link {
-  display: inline-block;
-  color: #fbbf24;
-  text-decoration: none;
-  font-weight: 600;
-  border-bottom: 1px solid rgba(251, 191, 36, 0.3);
-  padding-bottom: 2px;
-  transition: border-color 0.3s;
-  align-self: flex-start;
-}
-
-.link:hover {
-  border-color: #fbbf24;
 }
 
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: 1fr;
-  }
-  .container {
-    padding: 60px 20px;
-  }
-  .title {
-    font-size: 38px;
   }
   .content, .aside {
     padding: 30px;
@@ -264,19 +151,10 @@
 }
 
 @media (max-width: 600px) {
-  .container {
-    padding: 40px 15px;
-  }
-  .title {
-    font-size: 32px;
-  }
   .content, .aside {
     padding: 20px;
   }
   .buttons {
     flex-direction: column;
-  }
-  .linkCard {
-    padding: 20px;
   }
 }

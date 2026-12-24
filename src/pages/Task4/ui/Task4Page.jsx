@@ -9,22 +9,22 @@ export const Task4Page = () => {
   }, []);
 
   return (
-    <div className={styles.container}>
-      <Link to="/practice" className={styles.back}>← Назад к практикуму</Link>
+    <div className="page page--lg">
+      <Link to="/practice" className="back-link">← Назад к практикуму</Link>
       
-      <div className={styles.header}>
-        <p className={styles.eyebrow}>Практикум · Задание 4</p>
-        <h1 className={styles.title}>Работа с DOM</h1>
-        <p className={styles.subtitle}>
+      <section className="page-head">
+        <p className="eyebrow">Практикум · Задание 4</p>
+        <h1 className="serif page-title">Работа с DOM</h1>
+        <p className="page-subtitle">
           Демонстрация работы с DOM-деревом на чистом JavaScript. Все три части задания.
         </p>
-      </div>
+      </section>
       
-      <div className={styles.layout}>
-        <main className={styles.content}>
+      <section className={styles.layout}>
+        <section className={`panel ${styles.content}`}>
           {/* ЗАДАНИЕ 1 */}
           <div className={styles.taskBlock}>
-            <h2>1. Таблица</h2>
+            <h2 className="serif">1. Таблица</h2>
             <p className={styles.taskDesc}>Создание новой строки в таблице со случайной фразой.</p>
             
             <div className={styles.buttons}>
@@ -45,7 +45,7 @@ export const Task4Page = () => {
 
           {/* ЗАДАНИЕ 2 */}
           <div className={styles.taskBlock} style={{ marginTop: '40px' }}>
-            <h2>2. Блок div</h2>
+            <h2 className="serif">2. Блок div</h2>
             <p className={styles.taskDesc}>Создание параграфов с нумерацией, курсивом и подчеркиванием.</p>
             
             <div className={styles.buttons}>
@@ -56,11 +56,11 @@ export const Task4Page = () => {
 
             <div id="rand" className={styles.randBox}></div>
           </div>
-        </main>
+        </section>
 
         {/* ЗАДАНИЕ 3 */}
-        <aside className={styles.aside}>
-          <h2>3. Список</h2>
+        <aside className={`panel ${styles.aside}`}>
+          <h2 className="serif">3. Список</h2>
           <p className={styles.taskDesc}>Создание элементов многоуровневого списка.</p>
           
           <div className={styles.buttons}>
@@ -71,13 +71,13 @@ export const Task4Page = () => {
 
           <ol id="list-3" className={styles.nestedList}></ol>
         </aside>
-      </div>
+      </section>
 
-      <section className={styles.linksSection}>
-        <div className={styles.linkCard}>
+      <section className="links-section">
+        <div className="link-card">
           <h3>Условие задания</h3>
           <p>Ознакомиться с полным текстом задания можно в электронной среде.</p>
-          <a href="https://dl.spbstu.ru/mod/assign/view.php?id=157077" target="_blank" rel="noreferrer" className={styles.link}>
+          <a href="https://dl.spbstu.ru/mod/assign/view.php?id=157077" target="_blank" rel="noreferrer" className="link">
             Открыть условие на DL →
           </a>
         </div>

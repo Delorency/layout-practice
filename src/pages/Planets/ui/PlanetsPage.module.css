@@ -1,58 +1,18 @@
-.container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 100px 20px;
-  min-height: 80vh;
-  font-family: system-ui, -apple-system, sans-serif;
-}
-
-.header {
-  text-align: center;
-  margin-bottom: 100px;
-}
-
-.eyebrow {
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: #fbbf24;
-  font-weight: 600;
-  margin-bottom: 20px;
-}
-
-.title {
-  font-family: Georgia, serif;
-  font-size: 64px;
-  color: #ffffff;
-  margin-bottom: 25px;
-  line-height: 1.1;
-}
-
-.subtitle {
-  font-size: 20px;
-  color: #cbd5e1;
-  max-width: 800px;
-  margin: 0 auto;
-  line-height: 1.6;
-}
+/* Общие стили (каркас, шапка, заголовки, абзацы) — в index.css */
 
 .sectionHeader {
   margin-bottom: 50px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--color-border-strong);
   padding-bottom: 20px;
 }
 
+/* Размер заголовка — .section-heading--md */
 .sectionTitle {
-  font-family: Georgia, serif;
-  font-size: 36px;
-  color: #fbbf24;
   margin-bottom: 15px;
 }
 
+/* Текст — .text-note */
 .sectionDesc {
-  font-size: 17px;
-  color: #94a3b8;
-  line-height: 1.6;
   max-width: 800px;
 }
 
@@ -97,17 +57,13 @@
   flex: 1;
 }
 
+/* Размер заголовка — .card-title--2xl */
 .textBox h3 {
-  font-family: Georgia, serif;
-  font-size: 40px;
-  color: #ffffff;
   margin-bottom: 20px;
 }
 
+/* Текст — .text-body .text--light */
 .textBox p {
-  font-size: 17px;
-  color: #cbd5e1;
-  line-height: 1.8;
   margin-bottom: 30px;
 }
 
@@ -121,7 +77,7 @@
 
 .factsList li {
   background: rgba(192, 132, 252, 0.1); /* Фиолетовый фон */
-  color: #fbbf24; /* Золотистый текст */
+  color: var(--color-accent); /* Золотистый текст */
   padding: 8px 16px;
   border-radius: 20px;
   font-size: 14px;
@@ -138,10 +94,10 @@
 
 .giantCard {
   position: relative;
-  background: #171224;
+  background: var(--color-surface);
   border-radius: 24px;
   padding: 40px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border);
   transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.4s;
   overflow: hidden;
   display: flex;
@@ -201,17 +157,13 @@
   flex-grow: 1;
 }
 
+/* Размер заголовка — .card-title--lg */
 .giantContent h3 {
-  font-family: Georgia, serif;
-  font-size: 28px;
-  color: #ffffff;
   margin-bottom: 15px;
 }
 
+/* Текст — .text-small */
 .giantContent p {
-  font-size: 15px;
-  color: #94a3b8;
-  line-height: 1.7;
   margin-bottom: 25px;
   flex-grow: 1;
 }
@@ -220,13 +172,13 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--color-border-strong);
   padding-top: 20px;
 }
 
 .giantFacts span {
   background: rgba(192, 132, 252, 0.1);
-  color: #fbbf24;
+  color: var(--color-accent);
   font-size: 13px;
   padding: 6px 12px;
   border-radius: 12px;
@@ -234,8 +186,7 @@
 }
 
 @media (max-width: 900px) {
-  .title { font-size: 48px; }
-  .terrestrialItem, 
+  .terrestrialItem,
   .terrestrialItem.reverse {
     flex-direction: column;
     gap: 30px;
@@ -250,28 +201,10 @@
   .giantsGrid {
     grid-template-columns: 1fr;
   }
-  
-  .container {
-    padding: 60px 20px;
-  }
-  
-  .header {
-    margin-bottom: 60px;
-  }
 }
 
 @media (max-width: 600px) {
-  .title { font-size: 36px; }
-  .textBox h3 { font-size: 32px; }
   .imageBox { width: 80%; }
   .giantCard { padding: 25px; }
   .giantImage { height: 180px; }
-
-  .container {
-    padding: 40px 15px;
-  }
-  
-  .header {
-    margin-bottom: 40px;
-  }
 }

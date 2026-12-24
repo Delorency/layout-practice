@@ -17,18 +17,18 @@ export const Task5Page = () => {
   }, []);
 
   return (
-    <div className={styles.container}>
-      <Link to="/practice" className={styles.back}>← Назад к практикуму</Link>
+    <div className="page page--md">
+      <Link to="/practice" className="back-link">← Назад к практикуму</Link>
 
-      <div className={styles.header}>
-        <p className={styles.eyebrow}>Практикум · Задание 5</p>
-        <h1 className={styles.title}>Перетаскивание объектов</h1>
-        <p className={styles.subtitle}>
+      <section className="page-head page-head--compact">
+        <p className="eyebrow">Практикум · Задание 5</p>
+        <h1 className="serif page-title">Перетаскивание объектов</h1>
+        <p className="page-subtitle">
           Соберите рыжего кота. Поверните детали и подведите их друг к другу, чтобы они соединились.
         </p>
-      </div>
+      </section>
 
-      <div className={styles.puzzle} ref={puzzleRef}>
+      <section className={`panel ${styles.puzzle}`} ref={puzzleRef}>
         {/* Скрытый спрайт с фигурами деталей: на него ссылаются и полотно, и образец */}
         <svg className={styles.catSprite} aria-hidden="true" focusable="false">
           <defs>
@@ -220,13 +220,13 @@ export const Task5Page = () => {
         <p className={styles.puzzleKeyboard}>
           С клавиатуры: Tab выбирает деталь, стрелки перемещают, R (К) поворачивает.
         </p>
-      </div>
+      </section>
 
-      <section className={styles.linksSection}>
-        <div className={styles.linkCard}>
+      <section className="links-section">
+        <div className="link-card">
           <h3>Условие задания</h3>
           <p>Ознакомиться с полным текстом задания можно в электронной среде.</p>
-          <a href="https://dl.spbstu.ru/mod/assign/view.php?id=175703" target="_blank" rel="noreferrer" className={styles.link}>
+          <a href="https://dl.spbstu.ru/mod/assign/view.php?id=175703" target="_blank" rel="noreferrer" className="link">
             Открыть условие на DL →
           </a>
         </div>

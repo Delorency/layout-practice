@@ -3,22 +3,22 @@ import styles from './Task1Page.module.css';
 
 export const Task1Page = () => {
   return (
-    <div className={styles.container}>
-      <Link to="/practice" className={styles.back}>← Назад к практикуму</Link>
+    <div className="page">
+      <Link to="/practice" className="back-link">← Назад к практикуму</Link>
       
-      <div className={styles.header}>
-        <p className={styles.eyebrow}>Практикум · Задание 1</p>
-        <h1 className={styles.title}>Верстка сайта</h1>
-        <p className={styles.subtitle}>
+      <section className="page-head">
+        <p className="eyebrow">Практикум · Задание 1</p>
+        <h1 className="serif page-title">Верстка сайта</h1>
+        <p className="page-subtitle">
           Учебный проект «Космический гид» — адаптивный SPA, посвященный изучению 
           Солнечной системы и глубокого космоса.
         </p>
-      </div>
+      </section>
       
-      <div className={styles.content}>
+      <section className={`panel ${styles.content}`}>
         {/* Блок 1: Что посмотреть */}
         <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>Что реализовано на сайте</h2>
+          <h2 className={`serif section-title ${styles.sectionTitle}`}>Что реализовано на сайте</h2>
           <ul className={styles.featureList}>
             <li>
               <strong>Главная</strong> — знакомство с космосом, статистика Вселенной и карточки объектов.
@@ -38,25 +38,25 @@ export const Task1Page = () => {
         {/* Блок 2: Статистика (Карточки) */}
         <section className={styles.statsGrid}>
           <div className={styles.statCard}>
-            <span className={styles.statNumber}>300+</span>
+            <span className={`serif serif--purple ${styles.statNumber}`}>300+</span>
             <span className={styles.statLabel}>слов текста<br/>на главной</span>
           </div>
           <div className={styles.statCard}>
-            <span className={styles.statNumber}>5</span>
+            <span className={`serif serif--purple ${styles.statNumber}`}>5</span>
             <span className={styles.statLabel}>изображений<br/>в контенте</span>
           </div>
           <div className={styles.statCard}>
-            <span className={styles.statNumber}>28×28</span>
+            <span className={`serif serif--purple ${styles.statNumber}`}>28×28</span>
             <span className={styles.statLabel}>размер CSS<br/>логотипа</span>
           </div>
           <div className={styles.statCard}>
-            <span className={styles.statNumber}>100%</span>
+            <span className={`serif serif--purple ${styles.statNumber}`}>100%</span>
             <span className={styles.statLabel}>адаптивная<br/>верстка</span>
           </div>
         </section>
-      </div>
-      <section className={styles.linksSection}>
-        <div className={styles.linkCard}>
+      </section>
+      <section className="links-section links-section--two">
+        <div className="link-card">
           <h3>Исходный код и хостинг</h3>
           <p>Сайт собран, оптимизирован и выложен на GitHub.</p>
           
@@ -64,7 +64,7 @@ export const Task1Page = () => {
             href="https://github.com/Delorency/layout-practice" 
             target="_blank" 
             rel="noreferrer" 
-            className={styles.link}
+            className="link"
           >
             Открыть исходники на GitHub →
           </a>
@@ -73,21 +73,21 @@ export const Task1Page = () => {
             href="https://delorency.github.io/layout-practice/" 
             target="_blank" 
             rel="noreferrer" 
-            className={styles.link}
+            className="link"
             style={{ marginTop: '10px' }}
           >
             Открыть сайт на GitHub Pages →
           </a>
         </div>
         
-        <div className={styles.linkCard}>
+        <div className="link-card">
           <h3>Условие задания</h3>
           <p>Ознакомиться с полным текстом задания можно в электронной среде.</p>
           <a 
             href="https://dl.spbstu.ru/mod/assign/view.php?id=172883" 
             target="_blank" 
             rel="noreferrer" 
-            className={styles.link}
+            className="link"
           >
             Открыть условие на DL →
           </a>

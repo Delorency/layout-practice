@@ -1,3 +1,27 @@
+/* ==========================================================================
+   ТОКЕНЫ ОФОРМЛЕНИЯ
+   Цвета и шрифты, которые до этого дублировались в стилях каждой страницы.
+   ========================================================================== */
+:root {
+  --color-bg: #0b0914;
+  --color-surface: #171224;
+
+  --color-text: #e2e8f0;
+  --color-text-muted: #94a3b8;
+  --color-text-light: #cbd5e1;
+
+  --color-accent: #fbbf24;
+  --color-accent-hover: #fcd34d;
+  --color-accent-alt: #c084fc;
+  --color-accent-alt-soft: #d8b4fe;
+
+  --color-border: rgba(255, 255, 255, 0.05);
+  --color-border-strong: rgba(255, 255, 255, 0.1);
+
+  --font-sans: system-ui, -apple-system, sans-serif;
+  --font-serif: Georgia, serif;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -5,7 +29,7 @@
 }
 
 body {
-  background-color: #0b0914;
+  background-color: var(--color-bg);
 }
 
 #root {
@@ -14,7 +38,276 @@ body {
   min-height: 100vh;
 }
 
-/* Классы для 4 задания */
+/* ==========================================================================
+   ОБЩИЕ СТИЛИ СТРАНИЦ
+   Сюда вынесено то, что повторялось в CSS-модулях страниц:
+   каркас страницы, шапка, заголовки, текст, поверхности, ссылки.
+   Страница дополняет эти классы только своими особенностями.
+   ========================================================================== */
+
+/* --- Каркас страницы: центрированная колонка с отступами --- */
+.page {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 100px 20px;
+  min-height: 80vh;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+.page--md {
+  max-width: 1000px;
+}
+
+.page--lg {
+  max-width: 1100px;
+}
+
+/* --- Ссылка «назад к практикуму» --- */
+.back-link {
+  display: inline-block;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  margin-bottom: 40px;
+  transition: color 0.3s;
+}
+
+.back-link:hover {
+  color: var(--color-accent);
+}
+
+/* --- Шапка страницы --- */
+.page-head {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.page-head--compact {
+  margin-bottom: 40px;
+}
+
+/* Отступ не меняется на узких экранах */
+.page-head--spacious {
+  margin-bottom: 100px;
+}
+
+/* Отступ уменьшается вместе с экраном */
+.page-head--adaptive {
+  margin-bottom: 100px;
+}
+
+/* --- Надзаголовок --- */
+.eyebrow {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--color-accent);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* --- Серифный шрифт заголовков --- */
+.serif {
+  font-family: var(--font-serif);
+  color: #ffffff;
+}
+
+.serif--gold {
+  color: var(--color-accent);
+}
+
+.serif--purple {
+  color: var(--color-accent-alt);
+}
+
+/* --- Заголовок страницы --- */
+.page-title {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.page-title--xl {
+  font-size: 64px;
+  line-height: 1.1;
+  margin-bottom: 30px;
+}
+
+.page-title--tight {
+  margin-bottom: 25px;
+}
+
+/* --- Подзаголовок страницы --- */
+.page-subtitle {
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.page-subtitle--light {
+  color: var(--color-text-light);
+}
+
+.page-subtitle--wide {
+  max-width: 800px;
+}
+
+.page-subtitle--mb {
+  margin-bottom: 40px;
+}
+
+/* --- Крупный заголовок раздела страницы (Главная, Галактики, Планеты) ---
+   Отступы задаёт страница: они у каждой свои. */
+.section-heading {
+  font-size: 42px;
+}
+
+.section-heading--md {
+  font-size: 36px;
+}
+
+/* --- Заголовок карточки ---
+   Отступы задаёт страница: они у каждой свои. */
+.card-title {
+  font-size: 24px;
+}
+
+.card-title--lg {
+  font-size: 28px;
+}
+
+.card-title--xl {
+  font-size: 36px;
+}
+
+.card-title--2xl {
+  font-size: 40px;
+}
+
+/* --- Абзацы --- */
+.text-lead {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+.text-body {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--color-text-muted);
+}
+
+.text-note {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.text-small {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+.text--light {
+  color: var(--color-text-light);
+}
+
+/* --- Заголовок блока внутри контентной карточки (Задания 1–3) --- */
+.section-title {
+  font-size: 28px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-border-strong);
+}
+
+/* --- Поверхности --- */
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+/* --- Изображения: рамка 4:3 и заполнение --- */
+.image-frame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.image-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- Золотая ссылка --- */
+.link {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(251, 191, 36, 0.3);
+  padding-bottom: 2px;
+  transition: border-color 0.3s;
+}
+
+.link:hover {
+  border-color: var(--color-accent);
+}
+
+/* Ссылка внутри текста — без жирного начертания */
+.link--plain {
+  font-weight: inherit;
+}
+
+/* --- Блок «Условие задания» внизу страниц практикума --- */
+.links-section {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.links-section--two {
+  grid-template-columns: 1fr 1fr;
+}
+
+.link-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.link-card h3 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.link-card p {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.link-card .link {
+  align-self: flex-start;
+}
+
+/* --- Классы для 4 задания (их добавляет обычный JS) --- */
 .class1 {
   background-color: rgba(192, 132, 252, 0.15);
   padding: 10px;
@@ -27,4 +320,67 @@ body {
   padding: 10px;
   border-radius: 8px;
   transition: background-color 0.3s ease;
+}
+
+/* ==========================================================================
+   АДАПТИВ ОБЩИХ СТИЛЕЙ
+   ========================================================================== */
+@media (max-width: 900px) {
+  .page {
+    padding: 60px 20px;
+  }
+
+  .page-head--adaptive {
+    margin-bottom: 60px;
+  }
+
+  .page-title {
+    font-size: 38px;
+  }
+
+  .page-title--xl {
+    font-size: 48px;
+  }
+
+  .links-section--two {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 40px 15px;
+  }
+
+  .page-head--adaptive {
+    margin-bottom: 40px;
+  }
+
+  .page-title {
+    font-size: 32px;
+  }
+
+  .page-title--xl {
+    font-size: 36px;
+  }
+
+  .page-subtitle--light {
+    font-size: 17px;
+  }
+
+  .section-heading {
+    font-size: 32px;
+  }
+
+  .card-title--2xl {
+    font-size: 32px;
+  }
+
+  .section-title {
+    font-size: 24px;
+  }
+
+  .link-card {
+    padding: 20px;
+  }
 }
