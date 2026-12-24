@@ -109,7 +109,7 @@
   position: relative;
 }
 
-.flexbox:active {
+.flexbox:focus {
   animation: tiltAndReturn 0.6s ease-in-out;
 }
 
