@@ -182,21 +182,21 @@
   transform: translateX(-35px);
 }
 
-.flexbox:active .speechBubble {
+.flexbox:focus .speechBubble {
   opacity: 0;
 }
 
-.flexbox:active .frogImage {
+.flexbox:focus .frogImage {
   opacity: 0;
   transition: none;
 }
 
-.flexbox:active .womanImage {
+.flexbox:focus .womanImage {
   opacity: 1;
   animation: growUp 1.5s ease-out forwards;
 }
 
-.flexbox:active .womanLabel {
+.flexbox:focus .womanLabel {
   opacity: 1;
 }
 

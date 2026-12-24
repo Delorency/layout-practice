@@ -25,7 +25,7 @@ export const Task3Page = () => {
         </p>
         
         <div className={styles.flexWrapper}>
-          <div className={styles.flexbox}>
+          <div className={styles.flexbox} tabIndex={0}>
             
             <div className={styles.manBox}>
               <img src={manImg} alt="Мужчина" className={styles.manImage} />
