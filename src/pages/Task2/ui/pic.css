@@ -141,7 +141,8 @@
 .dog-body {
     position: absolute;
     bottom: 38px;
-    left: 18px;
+    left: 50%;
+    transform: translateX(-50%);
     width: 66px;
     height: 35px;
     background: #8b5a2b;
