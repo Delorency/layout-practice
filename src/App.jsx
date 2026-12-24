@@ -4,9 +4,9 @@ import { Footer } from './components/Footer';
 
 function App() {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', backgroundColor: '#0b0914' }}>
+    <div>
       <Header />
-      <main style={{ flex: 1 }}>
+      <main>
         <Outlet />
       </main>
       <Footer />
