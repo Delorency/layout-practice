@@ -1,9 +1,9 @@
 import styles from './Task5Page.module.css';
 import { PIECE_LAYOUT } from './pieceLayout.js';
 
-const FIELD = { width: 800, height: 460 };
+const FIELD = { width: 640, height: 370 };
 
-const PIECE_MARGIN = 60;
+const PIECE_MARGIN = 70;
 const SNAP_RANGE = 45;
 
 const LANE_COUNT = 3;
@@ -15,10 +15,11 @@ const restrict = (value, low, high) => {
 };
 
 const spreadPoint = (slot, laneWidth, rowHeight) => {
-  const inset = PIECE_MARGIN + 10;
+  const insetX = Math.min(PIECE_MARGIN + 10, laneWidth / 4);
+  const insetY = Math.min(PIECE_MARGIN + 10, rowHeight / 4);
   return {
-    x: (slot % LANE_COUNT) * laneWidth + inset + Math.random() * (laneWidth - 2 * inset),
-    y: Math.floor(slot / LANE_COUNT) * rowHeight + inset + Math.random() * (rowHeight - 2 * inset),
+    x: (slot % LANE_COUNT) * laneWidth + insetX + Math.random() * (laneWidth - 2 * insetX),
+    y: Math.floor(slot / LANE_COUNT) * rowHeight + insetY + Math.random() * (rowHeight - 2 * insetY),
   };
 };
 

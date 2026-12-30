@@ -142,7 +142,7 @@
   transform: translate(-50%, -50%);
   cursor: grab;
   outline: none;
-  font-size: 0.13158cqw;
+  font-size: calc(100cqw / 640);
 }
 
 .puzzlePiece:active {
