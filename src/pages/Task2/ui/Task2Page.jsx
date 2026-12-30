@@ -18,7 +18,7 @@ export const Task2Page = () => {
       </section>
       
       {/* Контент */}
-      <section className={`panel padded ${styles.content}`}>
+      <section className={`panel padded content`}>
         <h2 className="serif section-title">Описание работы</h2>
         <p>
           В рамках задания необходимо было создать рисунок с помощью стилевой таблицы <code>pic.css</code>. 

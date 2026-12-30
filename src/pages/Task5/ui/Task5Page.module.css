@@ -20,8 +20,8 @@
   margin-bottom: 16px;
 }
 
-.puzzleToolbar [data-rotate] { justify-self: start; }
-.puzzleToolbar [data-reset] { justify-self: end; }
+.puzzleToolbar [data-reset] { justify-self: start; }
+.puzzleToolbar [data-rotate] { justify-self: end; }
 
 .puzzleToolbar button {
   background: #f97316;
@@ -206,7 +206,7 @@
 @media (max-width: 600px) {
   .puzzle { padding: 15px; }
   .puzzleToolbar { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .puzzleToolbar [data-rotate] { grid-area: 1 / 1; justify-self: stretch; }
+  .puzzleToolbar [data-rotate] { grid-area: 3 / 1; justify-self: stretch; }
   .puzzleStatus { grid-area: 2 / 1; }
-  .puzzleToolbar [data-reset] { grid-area: 3 / 1; justify-self: stretch; }
+  .puzzleToolbar [data-reset] { grid-area: 1 / 1; justify-self: stretch; }
 }

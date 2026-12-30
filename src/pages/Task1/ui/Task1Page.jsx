@@ -32,7 +32,7 @@ export const Task1Page = () => {
               <strong>Планеты</strong> — подробный гид по 8 планетам Солнечной системы.
             </li>
             <li>
-              <strong>Практикум</strong> — служебный раздел со всеми выполненными заданиями.
+              <strong>Практика</strong> — служебный раздел со всеми выполненными заданиями.
             </li>
           </ul>
         </section>
@@ -40,23 +40,24 @@ export const Task1Page = () => {
         {/* Статистика */}
         <section className={styles.statsGrid}>
           <div className={styles.statCard}>
-            <span className={`serif serif--purple ${styles.statNumber}`}>300+</span>
+            <span className={`serif serif--gold ${styles.statNumber}`}>300+</span>
             <span className={styles.statLabel}>слов текста<br/>на главной</span>
           </div>
           <div className={styles.statCard}>
-            <span className={`serif serif--purple ${styles.statNumber}`}>5</span>
+            <span className={`serif serif--gold ${styles.statNumber}`}>5</span>
             <span className={styles.statLabel}>изображений<br/>в контенте</span>
           </div>
           <div className={styles.statCard}>
-            <span className={`serif serif--purple ${styles.statNumber}`}>28×28</span>
+            <span className={`serif serif--gold ${styles.statNumber}`}>28×28</span>
             <span className={styles.statLabel}>размер CSS<br/>логотипа</span>
           </div>
           <div className={styles.statCard}>
-            <span className={`serif serif--purple ${styles.statNumber}`}>100%</span>
+            <span className={`serif serif--gold ${styles.statNumber}`}>100%</span>
             <span className={styles.statLabel}>адаптивная<br/>верстка</span>
           </div>
         </section>
       </section>
+      
       {/* Ссылки */}
       <section className="links-section links-section--two">
         <div className="link-card">

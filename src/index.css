@@ -310,6 +310,31 @@ body {
   margin-top: 10px;
 }
 
+/* Контент */
+.content h2 {
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+
+.content h2:first-child {
+  margin-top: 0;
+}
+
+.content p {
+  color: var(--color-text-muted);
+  line-height: 1.8;
+  margin-bottom: 20px;
+  font-size: 17px;
+}
+
+.content code {
+  background: var(--color-border-strong);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--color-accent-alt);
+  font-family: monospace;
+}
+
 /* Классы 4 задания */
 .class1 {
   background-color: rgba(192, 132, 252, 0.15);

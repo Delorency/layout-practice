@@ -19,7 +19,7 @@ export const Task3Page = () => {
       </section>
       
       {/* Контент */}
-      <section className={`panel padded ${styles.content}`}>
+      <section className={`panel padded content`}>
         <h2 className="serif section-title">Описание работы</h2>
         <p>
           Наведите курсор на сцену, чтобы увидеть, как лягушка подползает к персонажу. 
@@ -31,7 +31,7 @@ export const Task3Page = () => {
             
             <div className={styles.manBox}>
               <img src={manImg} alt="Мужчина" className={styles.manImage} />
-              <span className={styles.speechBubble}>Ты кто?</span>
+              <span className={styles.manLabel}>Ты кто?</span>
             </div>
 
             <div className={styles.magicBox}>

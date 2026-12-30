@@ -95,12 +95,12 @@ export const Task5Page = () => {
         </p>
 
         <div className={styles.puzzleToolbar}>
-          <button type="button" data-rotate>
-            ↻ Повернуть на 90°
-          </button>
-          <output className={styles.puzzleStatus} data-status />
           <button type="button" data-reset>
             Начать заново
+          </button>
+          <output className={styles.puzzleStatus} data-status />
+          <button type="button" data-rotate>
+            ↻ Повернуть на 90°
           </button>
         </div>
 
