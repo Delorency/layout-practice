@@ -147,7 +147,7 @@
 }
 
 .giantCard:hover .giantImage img {
-  transform: scale(1.1) rotate(2deg);
+  transform: scale(1.1) rotate(10deg);
 }
 
 .giantContent {

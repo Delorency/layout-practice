@@ -197,10 +197,6 @@ export const Task5Page = () => {
             <figcaption>Образец</figcaption>
           </figure>
         </div>
-
-        <p className={styles.puzzleKeyboard}>
-          С клавиатуры: Tab выбирает деталь, стрелки перемещают, R (К) поворачивает.
-        </p>
       </section>
 
       {/* Ссылки */}

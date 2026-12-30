@@ -191,13 +191,6 @@
   50% { transform: translateY(-10em) rotate(var(--piece-angle, 0deg)); }
 }
 
-.puzzleKeyboard {
-  color: #64748b;
-  font-size: 13px;
-  margin-top: 15px;
-  text-align: center;
-}
-
 /* Адаптив */
 @media (max-width: 900px) {
   .puzzleStage { grid-template-columns: minmax(0, 1fr); }

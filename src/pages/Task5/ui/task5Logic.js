@@ -1,21 +1,14 @@
 import styles from './Task5Page.module.css';
 import { CAT_PARTS } from './catParts.js';
 
-const boardWidth = 760;
-const boardHeight = 440;
-const pieceRadius = 60; // Радиус для ограничения вылета за края
-const snapDistance = 45; // Расстояние, на котором детали склеиваются
+const boardWidth = 800;
+const boardHeight = 460;
+const pieceRadius = 60;
+const snapDistance = 45;
 
 const startColumns = 3;
 const startRows = 3;
 const startAngles = [90, 180, 270];
-
-const keyboardMoves = {
-  ArrowUp: [0, -10],
-  ArrowDown: [0, 10],
-  ArrowLeft: [-10, 0],
-  ArrowRight: [10, 0],
-};
 
 function clamp(value, min, max) {
   return Math.max(min, Math.min(value, max));
@@ -59,12 +52,13 @@ export function initializeCatPuzzle(root) {
 
   function renderControls() {
     const finished = groups.length === 1;
-    // Имя класса берём из CSS-модуля: в разметке он локальный, а не глобальный
     board.classList.toggle(styles['cat-puzzle-board-complete'], finished);
+
     const message = finished
       ? 'Кошка собрана! Мяу!'
       : `Соединения: ${pieces.length - groups.length} из ${pieces.length - 1}`;
-    if (status.textContent !== message) status.textContent = message;
+
+    status.textContent = message;
 
     rotateButton.setAttribute('data-disabled', String(!selected || selected.group.members.length > 1));
     
@@ -92,8 +86,7 @@ export function initializeCatPuzzle(root) {
   }
 
   function snap(group) {
-    // Склеиваем только если все детали в группе повернуты правильно (0 градусов)
-    if (group.members.some((piece) => piece.angle !== 0)) return;
+    if (group.members.length === 1 && group.members[0].angle !== 0) return;
 
     let closest;
     let closestDistance = snapDistance;
@@ -133,7 +126,6 @@ export function initializeCatPuzzle(root) {
 
   function startDrag(event, piece) {
     if (drag || event.button !== 0 || !event.isPrimary) return;
-    piece.element.focus({ preventScroll: true });
     select(piece);
     const { x, y } = boardPoint(event);
     drag = {
@@ -169,22 +161,6 @@ export function initializeCatPuzzle(root) {
     if (event.type === 'pointerup') snap(group);
   }
 
-  function handleKey(event, piece) {
-    if (drag) return;
-    if (event.code === 'KeyR' || event.code === 'KeyK') {
-      event.preventDefault();
-      if (!event.repeat) rotate();
-      return;
-    }
-    const direction = keyboardMoves[event.key];
-    if (!direction) return;
-    event.preventDefault();
-    const [dx, dy] = direction;
-    const group = piece.group;
-    move(group, group.x + dx, group.y + dy);
-    snap(group);
-  }
-
   function reset() {
     stopDrag();
     selected = null;
@@ -201,10 +177,8 @@ export function initializeCatPuzzle(root) {
   }
 
   for (const piece of pieces) {
-    piece.element.addEventListener('focus', () => select(piece), options);
     piece.element.addEventListener('click', () => select(piece), options);
     piece.element.addEventListener('pointerdown', (event) => startDrag(event, piece), options);
-    piece.element.addEventListener('keydown', (event) => handleKey(event, piece), options);
   }
   board.addEventListener('pointermove', moveDrag, options);
   board.addEventListener('pointerup', endDrag, options);
