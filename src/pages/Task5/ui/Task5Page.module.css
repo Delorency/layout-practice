@@ -36,11 +36,11 @@
   transition: background 0.3s, border-color 0.3s, color 0.3s;
 }
 
-.puzzleToolbar button:hover:not([aria-disabled="true"]) {
+.puzzleToolbar button:hover:not([data-disabled="true"]) {
   background: #ea580c;
 }
 
-.puzzleToolbar button[aria-disabled="true"] {
+.puzzleToolbar button[data-disabled="true"] {
   background: #475569;
   color: var(--color-text-muted);
   cursor: not-allowed;
@@ -166,7 +166,7 @@
   transition: transform 0.2s ease, filter 0.2s ease;
 }
 
-.puzzlePiece[aria-pressed="true"] > svg {
+.puzzlePiece[data-pressed="true"] > svg {
   filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.8));
 }
 

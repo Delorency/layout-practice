@@ -27,7 +27,7 @@ export const Task5Page = () => {
 
       <section className={`panel ${styles.puzzle}`} ref={puzzleRef}>
         {/* Спрайт */}
-        <svg className={styles.catSprite} aria-hidden="true" focusable="false">
+        <svg className={styles.catSprite}>
           <defs>
             <radialGradient id="cat-fur-body" cx="36%" cy="18%" r="92%">
               <stop offset="0" stopColor="#fb923c" />
@@ -90,7 +90,7 @@ export const Task5Page = () => {
           </defs>
         </svg>
 
-        <p className={styles.puzzleIntro} id="cat-puzzle-instructions">
+        <p className={styles.puzzleIntro}>
           Соберите кота в любом месте поля. Поверните детали и подведите их друг к другу, чтобы они соединились.
         </p>
 
@@ -105,13 +105,8 @@ export const Task5Page = () => {
         </div>
 
         <div className={styles.puzzleStage}>
-          <div
-            className={styles.puzzleBoard + ' cat-puzzle-board'}
-            role="group"
-            aria-label="Поле для сборки кота"
-            aria-describedby="cat-puzzle-instructions"
-          >
-            <div className={styles.puzzleLandscape} aria-hidden="true">
+          <div className={styles.puzzleBoard + ' cat-puzzle-board'}>
+            <div className={styles.puzzleLandscape}>
               <div className={styles.grass}></div>
               <div className={styles.sun}></div>
             </div>
@@ -121,9 +116,8 @@ export const Task5Page = () => {
               className={styles.puzzlePiece + ' ' + styles.pieceTail}
               type="button"
               data-piece="tail"
-              aria-label="Хвост"
             >
-              <svg className={styles.pieceArt} viewBox="-50 -25 100 50" aria-hidden="true" focusable="false">
+              <svg className={styles.pieceArt} viewBox="-50 -25 100 50">
                 <use href="#cat-tail" />
               </svg>
             </button>
@@ -132,9 +126,8 @@ export const Task5Page = () => {
               className={styles.puzzlePiece + ' ' + styles.pieceBody}
               type="button"
               data-piece="body"
-              aria-label="Туловище"
             >
-              <svg className={styles.pieceArt} viewBox="-70 -50 140 100" aria-hidden="true" focusable="false">
+              <svg className={styles.pieceArt} viewBox="-70 -50 140 100">
                 <use href="#cat-body" />
               </svg>
             </button>
@@ -143,9 +136,8 @@ export const Task5Page = () => {
               className={styles.puzzlePiece + ' ' + styles.pieceHead}
               type="button"
               data-piece="head"
-              aria-label="Голова"
             >
-              <svg className={styles.pieceArt} viewBox="-52.5 -50 105 100" aria-hidden="true" focusable="false">
+              <svg className={styles.pieceArt} viewBox="-52.5 -50 105 100">
                 <use href="#cat-head" />
               </svg>
             </button>
@@ -154,9 +146,8 @@ export const Task5Page = () => {
               className={styles.puzzlePiece + ' ' + styles.pieceEar}
               type="button"
               data-piece="earL"
-              aria-label="Левое ухо"
             >
-              <svg className={styles.pieceArt} viewBox="-25 -25 50 50" aria-hidden="true" focusable="false">
+              <svg className={styles.pieceArt} viewBox="-25 -25 50 50">
                 <use href="#cat-ear" />
               </svg>
             </button>
@@ -165,9 +156,8 @@ export const Task5Page = () => {
               className={styles.puzzlePiece + ' ' + styles.pieceEar}
               type="button"
               data-piece="earR"
-              aria-label="Правое ухо"
             >
-              <svg className={styles.pieceArt} viewBox="-25 -25 50 50" aria-hidden="true" focusable="false">
+              <svg className={styles.pieceArt} viewBox="-25 -25 50 50">
                 <use href="#cat-ear" />
               </svg>
             </button>
@@ -176,9 +166,8 @@ export const Task5Page = () => {
               className={styles.puzzlePiece + ' ' + styles.piecePaw}
               type="button"
               data-piece="pawL"
-              aria-label="Левая лапка"
             >
-              <svg className={styles.pieceArt} viewBox="-25 -20 50 40" aria-hidden="true" focusable="false">
+              <svg className={styles.pieceArt} viewBox="-25 -20 50 40">
                 <use href="#cat-paw" />
               </svg>
             </button>
@@ -187,9 +176,8 @@ export const Task5Page = () => {
               className={styles.puzzlePiece + ' ' + styles.piecePaw}
               type="button"
               data-piece="pawR"
-              aria-label="Правая лапка"
             >
-              <svg className={styles.pieceArt} viewBox="-25 -20 50 40" aria-hidden="true" focusable="false">
+              <svg className={styles.pieceArt} viewBox="-25 -20 50 40">
                 <use href="#cat-paw" />
               </svg>
             </button>
@@ -197,11 +185,7 @@ export const Task5Page = () => {
 
           <figure className={styles.puzzleExample}>
             {/* Образец */}
-            <svg
-              className={styles.exampleCat}
-              viewBox="-68 -123 200 180"
-              aria-label="Образец собранного кота"
-            >
+            <svg className={styles.exampleCat} viewBox="-68 -123 200 180">
               <use href="#cat-tail" transform="translate(80 0)" />
               <use href="#cat-body" />
               <use href="#cat-head" transform="translate(0 -70)" />

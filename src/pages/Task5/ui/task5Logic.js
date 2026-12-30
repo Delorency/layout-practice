@@ -66,12 +66,12 @@ export function initializeCatPuzzle(root) {
       : `Соединения: ${pieces.length - groups.length} из ${pieces.length - 1}`;
     if (status.textContent !== message) status.textContent = message;
 
-    rotateButton.setAttribute('aria-disabled', String(!selected || selected.group.members.length > 1));
+    rotateButton.setAttribute('data-disabled', String(!selected || selected.group.members.length > 1));
     
     groups.forEach((group, order) => {
       for (const piece of group.members) {
         piece.element.style.zIndex = String(1 + order * pieces.length + piece.layer);
-        piece.element.setAttribute('aria-pressed', String(piece === selected));
+        piece.element.setAttribute('data-pressed', String(piece === selected));
       }
     });
   }
