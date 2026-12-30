@@ -20,8 +20,8 @@
   margin-bottom: 16px;
 }
 
-.puzzleToolbar [data-reset] { justify-self: start; }
-.puzzleToolbar [data-rotate] { justify-self: end; }
+.puzzleToolbar [data-restart] { justify-self: start; }
+.puzzleToolbar [data-turn] { justify-self: end; }
 
 .puzzleToolbar button {
   background: #f97316;
@@ -47,13 +47,13 @@
   opacity: 0.5;
 }
 
-.puzzleToolbar [data-reset] {
+.puzzleToolbar [data-restart] {
   background: transparent;
   color: #f97316;
   border-color: #f97316;
 }
 
-.puzzleToolbar button[data-reset]:hover {
+.puzzleToolbar button[data-restart]:hover {
   background: rgba(249, 115, 22, 0.1);
 }
 
@@ -178,11 +178,11 @@
 }
 
 /* Победа */
-.cat-puzzle-board-complete > .puzzlePiece > svg {
+.fieldSolved > .puzzlePiece > svg {
   animation: cat-hop 600ms ease-in-out infinite;
 }
 
-.cat-puzzle-board-complete {
+.fieldSolved {
   background-color: #fefce8;
 }
 
@@ -199,7 +199,7 @@
 @media (max-width: 600px) {
   .puzzle { padding: 15px; }
   .puzzleToolbar { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .puzzleToolbar [data-rotate] { grid-area: 3 / 1; justify-self: stretch; }
+  .puzzleToolbar [data-turn] { grid-area: 3 / 1; justify-self: stretch; }
   .puzzleStatus { grid-area: 2 / 1; }
-  .puzzleToolbar [data-reset] { grid-area: 1 / 1; justify-self: stretch; }
+  .puzzleToolbar [data-restart] { grid-area: 1 / 1; justify-self: stretch; }
 }

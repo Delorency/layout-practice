@@ -1,14 +1,14 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './Task5Page.module.css';
-import { initializeCatPuzzle } from './task5Logic.js';
+import { mountCatPuzzle } from './task5Logic.js';
 
 export const Task5Page = () => {
   const puzzleRef = useRef(null);
 
   useEffect(() => {
     if (puzzleRef.current) {
-      return initializeCatPuzzle(puzzleRef.current);
+      return mountCatPuzzle(puzzleRef.current);
     }
   }, []);
 
@@ -95,17 +95,17 @@ export const Task5Page = () => {
         </p>
 
         <div className={styles.puzzleToolbar}>
-          <button type="button" data-reset>
+          <button type="button" data-restart>
             Начать заново
           </button>
-          <output className={styles.puzzleStatus} data-status />
-          <button type="button" data-rotate>
+          <output className={styles.puzzleStatus} data-progress />
+          <button type="button" data-turn>
             ↻ Повернуть на 90°
           </button>
         </div>
 
         <div className={styles.puzzleStage}>
-          <div className={styles.puzzleBoard + ' cat-puzzle-board'}>
+          <div className={styles.puzzleBoard + ' cat-field'}>
             <div className={styles.puzzleLandscape}>
               <div className={styles.grass}></div>
               <div className={styles.sun}></div>
@@ -115,7 +115,7 @@ export const Task5Page = () => {
             <button
               className={styles.puzzlePiece + ' ' + styles.pieceTail}
               type="button"
-              data-piece="tail"
+              data-part="tail"
             >
               <svg className={styles.pieceArt} viewBox="-50 -25 100 50">
                 <use href="#cat-tail" />
@@ -125,7 +125,7 @@ export const Task5Page = () => {
             <button
               className={styles.puzzlePiece + ' ' + styles.pieceBody}
               type="button"
-              data-piece="body"
+              data-part="body"
             >
               <svg className={styles.pieceArt} viewBox="-70 -50 140 100">
                 <use href="#cat-body" />
@@ -135,7 +135,7 @@ export const Task5Page = () => {
             <button
               className={styles.puzzlePiece + ' ' + styles.pieceHead}
               type="button"
-              data-piece="head"
+              data-part="head"
             >
               <svg className={styles.pieceArt} viewBox="-52.5 -50 105 100">
                 <use href="#cat-head" />
@@ -145,7 +145,7 @@ export const Task5Page = () => {
             <button
               className={styles.puzzlePiece + ' ' + styles.pieceEar}
               type="button"
-              data-piece="earL"
+              data-part="leftEar"
             >
               <svg className={styles.pieceArt} viewBox="-25 -25 50 50">
                 <use href="#cat-ear" />
@@ -155,7 +155,7 @@ export const Task5Page = () => {
             <button
               className={styles.puzzlePiece + ' ' + styles.pieceEar}
               type="button"
-              data-piece="earR"
+              data-part="rightEar"
             >
               <svg className={styles.pieceArt} viewBox="-25 -25 50 50">
                 <use href="#cat-ear" />
@@ -165,7 +165,7 @@ export const Task5Page = () => {
             <button
               className={styles.puzzlePiece + ' ' + styles.piecePaw}
               type="button"
-              data-piece="pawL"
+              data-part="leftPaw"
             >
               <svg className={styles.pieceArt} viewBox="-25 -20 50 40">
                 <use href="#cat-paw" />
@@ -175,7 +175,7 @@ export const Task5Page = () => {
             <button
               className={styles.puzzlePiece + ' ' + styles.piecePaw}
               type="button"
-              data-piece="pawR"
+              data-part="rightPaw"
             >
               <svg className={styles.pieceArt} viewBox="-25 -20 50 40">
                 <use href="#cat-paw" />

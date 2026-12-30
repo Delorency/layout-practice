@@ -1,195 +1,196 @@
 import styles from './Task5Page.module.css';
-import { CAT_PARTS } from './catParts.js';
+import { PIECE_LAYOUT } from './pieceLayout.js';
 
-const boardWidth = 800;
-const boardHeight = 460;
-const pieceRadius = 60;
-const snapDistance = 45;
+const FIELD = { width: 800, height: 460 };
 
-const startColumns = 3;
-const startRows = 3;
-const startAngles = [90, 180, 270];
+const PIECE_MARGIN = 60;
+const SNAP_RANGE = 45;
 
-function clamp(value, min, max) {
-  return Math.max(min, Math.min(value, max));
-}
+const LANE_COUNT = 3;
+const ROW_COUNT = 3;
+const TILT_OPTIONS = [90, 180, 270];
 
-function randomPositionInCell(cell, width, height) {
-  const inset = pieceRadius + 10;
+const restrict = (value, low, high) => {
+  return Math.max(low, Math.min(value, high));
+};
+
+const spreadPoint = (slot, laneWidth, rowHeight) => {
+  const inset = PIECE_MARGIN + 10;
   return {
-    x: (cell % startColumns) * width + inset + Math.random() * (width - 2 * inset),
-    y: Math.floor(cell / startColumns) * height + inset + Math.random() * (height - 2 * inset),
+    x: (slot % LANE_COUNT) * laneWidth + inset + Math.random() * (laneWidth - 2 * inset),
+    y: Math.floor(slot / LANE_COUNT) * rowHeight + inset + Math.random() * (rowHeight - 2 * inset),
   };
-}
+};
 
-export function initializeCatPuzzle(root) {
-  const board = root.querySelector('.cat-puzzle-board');
-  const rotateButton = root.querySelector('[data-rotate]');
-  const resetButton = root.querySelector('[data-reset]');
-  const status = root.querySelector('[data-status]');
-  
-  const pieces = CAT_PARTS.map((part, layer) => ({
-    ...part,
-    layer,
-    element: board.querySelector(`[data-piece="${part.id}"]`),
+export const mountCatPuzzle = (host) => {
+  const field = host.querySelector('.cat-field');
+  const turnButton = host.querySelector('[data-turn]');
+  const restartButton = host.querySelector('[data-restart]');
+  const progress = host.querySelector('[data-progress]');
+
+  const pieces = PIECE_LAYOUT.map((layout, depth) => ({
+    ...layout,
+    depth,
+    node: field.querySelector(`[data-part="${layout.key}"]`),
   }));
 
   const controller = new AbortController();
   const options = { signal: controller.signal };
-  let groups;
-  let selected;
-  let drag;
+  let clusters;
+  let active;
+  let grab;
 
-  function renderPositions(group) {
-    for (const piece of group.members) {
-      const x = group.x + piece.dx;
-      const y = group.y + piece.dy;
-      piece.element.style.left = `${(x / boardWidth) * 100}%`;
-      piece.element.style.top = `${(y / boardHeight) * 100}%`;
-      piece.element.style.setProperty('--piece-angle', `${piece.angle}deg`);
+  const paintPositions = (cluster) => {
+    for (const piece of cluster.items) {
+      const x = cluster.x + piece.offsetX;
+      const y = cluster.y + piece.offsetY;
+      piece.node.style.left = `${(x / FIELD.width) * 100}%`;
+      piece.node.style.top = `${(y / FIELD.height) * 100}%`;
+      piece.node.style.setProperty('--piece-angle', `${piece.angle}deg`);
     }
-  }
+  };
 
-  function renderControls() {
-    const finished = groups.length === 1;
-    board.classList.toggle(styles['cat-puzzle-board-complete'], finished);
+  const paintState = () => {
+    const solved = clusters.length === 1;
+    field.classList.toggle(styles.fieldSolved, solved);
 
-    const message = finished
+    progress.textContent = solved
       ? 'Кошка собрана! Мяу!'
-      : `Соединения: ${pieces.length - groups.length} из ${pieces.length - 1}`;
+      : `Соединения: ${pieces.length - clusters.length} из ${pieces.length - 1}`;
 
-    status.textContent = message;
+    turnButton.setAttribute('data-disabled', String(!active || active.cluster.items.length > 1));
 
-    rotateButton.setAttribute('data-disabled', String(!selected || selected.group.members.length > 1));
-    
-    groups.forEach((group, order) => {
-      for (const piece of group.members) {
-        piece.element.style.zIndex = String(1 + order * pieces.length + piece.layer);
-        piece.element.setAttribute('data-pressed', String(piece === selected));
+    clusters.forEach((cluster, order) => {
+      for (const piece of cluster.items) {
+        piece.node.style.zIndex = String(1 + order * pieces.length + piece.depth);
+        piece.node.setAttribute('data-pressed', String(piece === active));
       }
     });
-  }
+  };
 
-  function select(piece) {
-    selected = piece;
-    groups = groups.filter((group) => group !== piece.group);
-    groups.push(piece.group);
-    renderControls();
-  }
+  const pick = (piece) => {
+    active = piece;
+    clusters = clusters.filter((cluster) => cluster !== piece.cluster);
+    clusters.push(piece.cluster);
+    paintState();
+  };
 
-  function move(group, x, y) {
-    const offsetsX = group.members.map((piece) => piece.dx);
-    const offsetsY = group.members.map((piece) => piece.dy);
-    group.x = clamp(x, pieceRadius - Math.min(...offsetsX), boardWidth - pieceRadius - Math.max(...offsetsX));
-    group.y = clamp(y, pieceRadius - Math.min(...offsetsY), boardHeight - pieceRadius - Math.max(...offsetsY));
-    renderPositions(group);
-  }
+  const placeCluster = (cluster, x, y) => {
+    const offsetsX = cluster.items.map((piece) => piece.offsetX);
+    const offsetsY = cluster.items.map((piece) => piece.offsetY);
+    cluster.x = restrict(x, PIECE_MARGIN - Math.min(...offsetsX), FIELD.width - PIECE_MARGIN - Math.max(...offsetsX));
+    cluster.y = restrict(y, PIECE_MARGIN - Math.min(...offsetsY), FIELD.height - PIECE_MARGIN - Math.max(...offsetsY));
+    paintPositions(cluster);
+  };
 
-  function snap(group) {
-    if (group.members.length === 1 && group.members[0].angle !== 0) return;
-
-    let closest;
-    let closestDistance = snapDistance;
-    for (const other of groups) {
-      if (other === group || other.members.some((piece) => piece.angle !== 0)) continue;
-      const distance = Math.hypot(group.x - other.x, group.y - other.y);
-      if (distance <= closestDistance) {
-        closest = other;
-        closestDistance = distance;
+  const joinableCluster = (cluster) => {
+    let candidate;
+    let closestGap = SNAP_RANGE;
+    for (const other of clusters) {
+      if (other === cluster || !other.items.every((piece) => piece.angle === 0)) continue;
+      const gap = Math.hypot(cluster.x - other.x, cluster.y - other.y);
+      if (gap <= closestGap) {
+        candidate = other;
+        closestGap = gap;
       }
     }
-    if (!closest) return;
+    return candidate;
+  };
 
-    for (const piece of closest.members) {
-      piece.group = group;
-      group.members.push(piece);
+  const tryJoin = (cluster) => {
+    if (cluster.items.length === 1 && cluster.items[0].angle !== 0) return;
+
+    const target = joinableCluster(cluster);
+    if (!target) return;
+
+    for (const piece of target.items) {
+      piece.cluster = cluster;
+      cluster.items.push(piece);
     }
-    groups = groups.filter((other) => other !== closest);
-    move(group, closest.x, closest.y);
-    renderControls();
-  }
+    clusters = clusters.filter((other) => other !== target);
+    placeCluster(cluster, target.x, target.y);
+    paintState();
+  };
 
-  function rotate() {
-    if (drag || !selected || selected.group.members.length > 1) return;
-    selected.angle = (selected.angle + 90) % 360;
-    renderPositions(selected.group);
-    snap(selected.group);
-  }
+  const turn = () => {
+    if (grab || !active || active.cluster.items.length > 1) return;
+    active.angle = (active.angle + 90) % 360;
+    paintPositions(active.cluster);
+    tryJoin(active.cluster);
+  };
 
-  function boardPoint(event) {
-    const rect = board.getBoundingClientRect();
+  const fieldPoint = (event) => {
+    const box = field.getBoundingClientRect();
     return {
-      x: ((event.clientX - rect.left) / rect.width) * boardWidth,
-      y: ((event.clientY - rect.top) / rect.height) * boardHeight,
+      x: ((event.clientX - box.left) / box.width) * FIELD.width,
+      y: ((event.clientY - box.top) / box.height) * FIELD.height,
     };
-  }
+  };
 
-  function startDrag(event, piece) {
-    if (drag || event.button !== 0 || !event.isPrimary) return;
-    select(piece);
-    const { x, y } = boardPoint(event);
-    drag = {
-      id: event.pointerId,
-      group: piece.group,
-      element: piece.element,
-      offsetX: x - piece.group.x,
-      offsetY: y - piece.group.y,
+  const beginGrab = (event, piece) => {
+    if (grab || event.button !== 0 || !event.isPrimary) return;
+    pick(piece);
+    const point = fieldPoint(event);
+    grab = {
+      pointerId: event.pointerId,
+      cluster: piece.cluster,
+      node: piece.node,
+      shiftX: point.x - piece.cluster.x,
+      shiftY: point.y - piece.cluster.y,
     };
-    piece.element.setPointerCapture(event.pointerId);
-    board.classList.add('cat-puzzle-board-dragging');
-  }
+    piece.node.setPointerCapture(event.pointerId);
+  };
 
-  function moveDrag(event) {
-    if (event.pointerId !== drag?.id) return;
-    const { x, y } = boardPoint(event);
-    move(drag.group, x - drag.offsetX, y - drag.offsetY);
-  }
+  const moveGrab = (event) => {
+    if (event.pointerId !== grab?.pointerId) return;
+    const point = fieldPoint(event);
+    placeCluster(grab.cluster, point.x - grab.shiftX, point.y - grab.shiftY);
+  };
 
-  function stopDrag() {
-    if (!drag) return;
-    const { id, element } = drag;
-    drag = null;
-    board.classList.remove('cat-puzzle-board-dragging');
-    if (element.hasPointerCapture(id)) element.releasePointerCapture(id);
-  }
+  const releaseGrab = () => {
+    if (!grab) return;
+    const { pointerId, node } = grab;
+    grab = null;
+    if (node.hasPointerCapture(pointerId)) node.releasePointerCapture(pointerId);
+  };
 
-  function endDrag(event) {
-    if (event.pointerId !== drag?.id) return;
-    const { group } = drag;
-    if (event.type === 'pointerup') moveDrag(event);
-    stopDrag();
-    if (event.type === 'pointerup') snap(group);
-  }
+  const finishGrab = (event) => {
+    if (event.pointerId !== grab?.pointerId) return;
+    const { cluster } = grab;
+    if (event.type === 'pointerup') moveGrab(event);
+    releaseGrab();
+    if (event.type === 'pointerup') tryJoin(cluster);
+  };
 
-  function reset() {
-    stopDrag();
-    selected = null;
-    const cells = Array.from({ length: startColumns * startRows }, (_, index) => index);
-    groups = pieces.map((piece) => {
-      const [cell] = cells.splice(Math.floor(Math.random() * cells.length), 1);
-      const { x, y } = randomPositionInCell(cell, boardWidth / startColumns, boardHeight / startRows);
-      piece.angle = startAngles[Math.floor(Math.random() * startAngles.length)];
-      piece.group = { x: x - piece.dx, y: y - piece.dy, members: [piece] };
-      renderPositions(piece.group);
-      return piece.group;
+  const shuffle = () => {
+    releaseGrab();
+    active = null;
+
+    const slots = Array.from({ length: LANE_COUNT * ROW_COUNT }, (_, index) => index);
+    clusters = pieces.map((piece) => {
+      const [slot] = slots.splice(Math.floor(Math.random() * slots.length), 1);
+      const { x, y } = spreadPoint(slot, FIELD.width / LANE_COUNT, FIELD.height / ROW_COUNT);
+      piece.angle = TILT_OPTIONS[Math.floor(Math.random() * TILT_OPTIONS.length)];
+      piece.cluster = { x: x - piece.offsetX, y: y - piece.offsetY, items: [piece] };
+      paintPositions(piece.cluster);
+      return piece.cluster;
     });
-    renderControls();
-  }
+    paintState();
+  };
 
   for (const piece of pieces) {
-    piece.element.addEventListener('click', () => select(piece), options);
-    piece.element.addEventListener('pointerdown', (event) => startDrag(event, piece), options);
+    piece.node.addEventListener('click', () => pick(piece), options);
+    piece.node.addEventListener('pointerdown', (event) => beginGrab(event, piece), options);
   }
-  board.addEventListener('pointermove', moveDrag, options);
-  board.addEventListener('pointerup', endDrag, options);
-  board.addEventListener('pointercancel', endDrag, options);
-  board.addEventListener('lostpointercapture', endDrag, options);
-  rotateButton.addEventListener('click', rotate, options);
-  resetButton.addEventListener('click', reset, options);
-  reset();
+  for (const type of ['pointermove', 'pointerup', 'pointercancel', 'lostpointercapture']) {
+    field.addEventListener(type, type === 'pointermove' ? moveGrab : finishGrab, options);
+  }
+  turnButton.addEventListener('click', turn, options);
+  restartButton.addEventListener('click', shuffle, options);
+  shuffle();
 
   return () => {
     controller.abort();
-    stopDrag();
+    releaseGrab();
   };
-}
+};
