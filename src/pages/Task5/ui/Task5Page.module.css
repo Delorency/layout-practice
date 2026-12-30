@@ -179,7 +179,7 @@
 
 /* Победа */
 .fieldSolved > .puzzlePiece > svg {
-  animation: cat-hop 600ms ease-in-out infinite;
+  animation: cat-hop 0.6s ease-in-out infinite;
 }
 
 .fieldSolved {
@@ -187,8 +187,8 @@
 }
 
 @keyframes cat-hop {
-  0%, 100% { transform: translateY(0) rotate(var(--piece-angle, 0deg)); }
-  50% { transform: translateY(-10em) rotate(var(--piece-angle, 0deg)); }
+  0%, 100% { transform: translateY(-20px); }
+  50% { transform: translateY(20px); }
 }
 
 /* Адаптив */
