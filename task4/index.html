@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Задание 4 — Космический гид</title>
+    <link rel="stylesheet" href="../common.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="task4" data-root="../">
+    <main>
+      <div class="page page--lg">
+        <a class="back-link" href="../practice/index.html">← Назад к практикуму</a>
+
+        <!-- Шапка -->
+        <section class="page-head">
+          <p class="eyebrow">Практикум · Задание 4</p>
+          <h1 class="serif page-title">Работа с DOM</h1>
+          <p class="page-subtitle">
+            Демонстрация работы с DOM-деревом на чистом JavaScript. Все три части задания.
+          </p>
+        </section>
+
+        <!-- Раскладка -->
+        <section class="layout">
+          <section class="panel padded padded--md task4-content">
+            <!-- Задание 1 -->
+            <div class="taskBlock">
+              <h2 class="serif">1. Таблица</h2>
+              <p class="taskDesc">Создание новой строки в таблице со случайной фразой.</p>
+
+              <div class="buttons">
+                <button id="btn-create-1" class="btnPrimary">Создать</button>
+                <button id="btn-repaint-1" class="btnSecondary">Перекрасить</button>
+                <button id="btn-reset-1" class="btnReset">Заново</button>
+              </div>
+
+              <div class="outputBox">
+                <table class="table">
+                  <thead>
+                    <tr><th>Латинский язык</th><th>Русский язык</th></tr>
+                  </thead>
+                  <tbody id="table-body-1"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Задание 2 -->
+            <div class="taskBlock">
+              <h2 class="serif">2. Блок div</h2>
+              <p class="taskDesc">Создание параграфов с нумерацией, курсивом и подчеркиванием.</p>
+
+              <div class="buttons">
+                <button id="btn-create-2" class="btnPrimary">Создать</button>
+                <button id="btn-repaint-2" class="btnSecondary">Перекрасить</button>
+                <button id="btn-reset-2" class="btnReset">Заново</button>
+              </div>
+
+              <div id="rand" class="randBox"></div>
+            </div>
+          </section>
+
+          <!-- Задание 3 -->
+          <aside class="panel padded padded--md aside">
+            <h2 class="serif">3. Список</h2>
+            <p class="taskDesc">Создание элементов многоуровневого списка.</p>
+
+            <div class="buttons">
+              <button id="btn-create-3" class="btnPrimary">Создать</button>
+              <button id="btn-repaint-3" class="btnSecondary">Перекрасить</button>
+              <button id="btn-reset-3" class="btnReset">Заново</button>
+            </div>
+
+            <ol id="list-3"></ol>
+          </aside>
+        </section>
+
+        <!-- Ссылки -->
+        <section class="links-section">
+          <div class="link-card">
+            <h3>Условие задания</h3>
+            <p>Ознакомиться с полным текстом задания можно в электронной среде.</p>
+            <a href="https://dl.spbstu.ru/mod/assign/view.php?id=157077" target="_blank" rel="noreferrer" class="link">
+              Открыть условие на DL →
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="../layout.js" defer></script>
+    <script src="script.js" defer></script>
+  </body>
+</html>

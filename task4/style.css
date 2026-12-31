@@ -1,0 +1,163 @@
+/* Раскладка */
+.layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.task4-content h2,
+.aside h2 {
+  font-size: 26px;
+}
+
+.task4-content h2 {
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+
+.task4-content h2:first-child {
+  margin-top: 0;
+}
+
+.aside h2 {
+  margin-bottom: 10px;
+}
+
+.taskBlock + .taskBlock {
+  margin-top: 40px;
+}
+
+.taskDesc {
+  color: var(--color-text-muted);
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+/* Кнопки */
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.btnPrimary, .btnSecondary, .btnReset {
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+  padding: 10px 15px;
+  flex: 1;
+}
+
+.btnPrimary {
+  background: var(--color-accent-alt);
+  color: var(--color-bg);
+  border: none;
+}
+
+.btnPrimary:hover {
+  background: #a855f7;
+}
+
+.btnSecondary {
+  background: transparent;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+}
+
+.btnSecondary:hover {
+  background: rgba(251, 191, 36, 0.1);
+}
+
+.btnReset {
+  background: transparent;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-text-muted);
+}
+
+.btnReset:hover {
+  background: rgba(148, 163, 184, 0.1);
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+/* Вывод */
+.outputBox, .randBox {
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 15px;
+  min-height: 100px;
+}
+
+/* Таблица */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th, .table td {
+  border: 1px solid var(--color-border-strong);
+  padding: 10px;
+  text-align: left;
+  color: var(--color-text-light);
+}
+
+.table th {
+  background: var(--color-border);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* JS-узлы */
+#rand p {
+  margin-bottom: 10px;
+  padding: 8px;
+  border-radius: 6px;
+  color: var(--color-text-light);
+}
+
+#list-3 > li {
+  margin-bottom: 15px;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+#list-3 ul {
+  padding-left: 20px;
+  margin-top: 8px;
+}
+
+/* Классы, создаваемые скриптом */
+.underlined {
+  text-decoration: underline;
+  margin-right: 10px;
+  color: var(--color-text-muted);
+}
+
+.italic {
+  font-style: italic;
+  font-weight: inherit;
+  color: var(--color-accent);
+}
+
+.russian {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+/* Адаптив */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .buttons {
+    flex-direction: column;
+  }
+}

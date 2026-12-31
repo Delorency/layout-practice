@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Задание 5 — Космический гид</title>
+    <link rel="stylesheet" href="../common.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="task5" data-root="../">
+    <main>
+      <div class="page page--md">
+        <a class="back-link" href="../practice/index.html">← Назад к практикуму</a>
+
+        <!-- Шапка -->
+        <section class="page-head page-head--compact">
+          <p class="eyebrow">Практикум · Задание 5</p>
+          <h1 class="serif page-title">Перетаскивание объектов</h1>
+          <p class="page-subtitle">
+            Соберите рыжего кота. Поверните детали и подведите их друг к другу, чтобы они соединились.
+          </p>
+        </section>
+
+        <section class="panel puzzle" id="cat-puzzle">
+          <!-- Спрайт -->
+          <svg class="catSprite">
+            <defs>
+              <radialGradient id="cat-fur-body" cx="36%" cy="18%" r="92%">
+                <stop offset="0" stop-color="#fb923c" />
+                <stop offset="0.55" stop-color="#f97316" />
+                <stop offset="1" stop-color="#c2410c" />
+              </radialGradient>
+              <radialGradient id="cat-fur-head" cx="34%" cy="24%" r="84%">
+                <stop offset="0" stop-color="#fdba74" />
+                <stop offset="0.5" stop-color="#f97316" />
+                <stop offset="1" stop-color="#dc5a0a" />
+              </radialGradient>
+
+              <!-- Хвост -->
+              <g id="cat-tail">
+                <path
+                  d="M-40 -10 C-10 -13 14 -13 26 -16 C36 -19 44 -14 43 -6 C42 2 34 8 22 9 C4 11 -18 11 -40 10 Z"
+                  fill="url(#cat-fur-body)"
+                />
+              </g>
+
+              <!-- Туловище -->
+              <g id="cat-body">
+                <path
+                  d="M-60 12 C-60 -20 -33 -40 0 -40 C33 -40 60 -20 60 12 L60 18 Q60 40 38 40 L-38 40 Q-60 40 -60 18 Z"
+                  fill="url(#cat-fur-body)"
+                />
+              </g>
+
+              <!-- Голова -->
+              <g id="cat-head">
+                <ellipse cx="0" cy="0" rx="42.5" ry="40" fill="url(#cat-fur-head)" />
+                <ellipse cx="-19.5" cy="-2" rx="8.5" ry="8.5" fill="#22c55e" />
+                <ellipse cx="19.5" cy="-2" rx="8.5" ry="8.5" fill="#22c55e" />
+                <ellipse cx="-19.5" cy="-2" rx="2.6" ry="6" fill="#0f172a" />
+                <ellipse cx="19.5" cy="-2" rx="2.6" ry="6" fill="#0f172a" />
+                <circle cx="-22" cy="-5.5" r="1.7" fill="#ffffff" opacity="0.9" />
+                <circle cx="17" cy="-5.5" r="1.7" fill="#ffffff" opacity="0.9" />
+                <path d="M-5 12 Q0 10 5 12 Q5 17 0 20 Q-5 17 -5 12 Z" fill="#fca5a5" />
+                <path
+                  d="M-36 14 L-16 10 M-36 20 L-16 19 M36 14 L16 10 M36 20 L16 19"
+                  fill="none"
+                  stroke="#ffffff"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  opacity="0.9"
+                />
+              </g>
+
+              <!-- Ухо -->
+              <g id="cat-ear">
+                <path d="M0 -13 L12 12 L-12 12 Z" fill="#ea580c" stroke="#ea580c" stroke-width="4" stroke-linejoin="round" />
+                <path d="M0 -5 L5.5 8 L-5.5 8 Z" fill="#f97316" />
+              </g>
+
+              <!-- Лапка -->
+              <g id="cat-paw">
+                <rect x="-18" y="-11" width="36" height="22" rx="11" fill="url(#cat-fur-body)" />
+                <ellipse cx="0" cy="3.5" rx="8" ry="4.5" fill="#fdba74" />
+              </g>
+            </defs>
+          </svg>
+
+          <p class="puzzleIntro">
+            Соберите кота в любом месте поля. Поверните детали и подведите их друг к другу, чтобы они соединились.
+          </p>
+
+          <div class="puzzleToolbar">
+            <button type="button" data-restart>
+              Начать заново
+            </button>
+            <output class="puzzleStatus" data-progress></output>
+            <button type="button" data-turn>
+              ↻ Повернуть на 90°
+            </button>
+          </div>
+
+          <div class="puzzleStage">
+            <div class="puzzleBoard cat-field">
+              <div class="puzzleLandscape">
+                <div class="grass"></div>
+                <div class="sun"></div>
+              </div>
+
+              <!-- Детали -->
+              <button class="puzzlePiece pieceTail" type="button" data-part="tail">
+                <svg class="pieceArt" viewBox="-50 -25 100 50">
+                  <use href="#cat-tail" />
+                </svg>
+              </button>
+
+              <button class="puzzlePiece pieceBody" type="button" data-part="body">
+                <svg class="pieceArt" viewBox="-70 -50 140 100">
+                  <use href="#cat-body" />
+                </svg>
+              </button>
+
+              <button class="puzzlePiece pieceHead" type="button" data-part="head">
+                <svg class="pieceArt" viewBox="-52.5 -50 105 100">
+                  <use href="#cat-head" />
+                </svg>
+              </button>
+
+              <button class="puzzlePiece pieceEar" type="button" data-part="leftEar">
+                <svg class="pieceArt" viewBox="-25 -25 50 50">
+                  <use href="#cat-ear" />
+                </svg>
+              </button>
+
+              <button class="puzzlePiece pieceEar" type="button" data-part="rightEar">
+                <svg class="pieceArt" viewBox="-25 -25 50 50">
+                  <use href="#cat-ear" />
+                </svg>
+              </button>
+
+              <button class="puzzlePiece piecePaw" type="button" data-part="leftPaw">
+                <svg class="pieceArt" viewBox="-25 -20 50 40">
+                  <use href="#cat-paw" />
+                </svg>
+              </button>
+
+              <button class="puzzlePiece piecePaw" type="button" data-part="rightPaw">
+                <svg class="pieceArt" viewBox="-25 -20 50 40">
+                  <use href="#cat-paw" />
+                </svg>
+              </button>
+            </div>
+
+            <figure class="puzzleExample">
+              <!-- Образец -->
+              <svg class="exampleCat" viewBox="-68 -123 200 180">
+                <use href="#cat-tail" transform="translate(80 0)" />
+                <use href="#cat-body" />
+                <use href="#cat-head" transform="translate(0 -70)" />
+                <use href="#cat-ear" transform="translate(-25 -100)" />
+                <use href="#cat-ear" transform="translate(25 -100)" />
+                <use href="#cat-paw" transform="translate(-34 38)" />
+                <use href="#cat-paw" transform="translate(34 38)" />
+              </svg>
+              <figcaption>Образец</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- Ссылки -->
+        <section class="links-section">
+          <div class="link-card">
+            <h3>Условие задания</h3>
+            <p>Ознакомиться с полным текстом задания можно в электронной среде.</p>
+            <a href="https://dl.spbstu.ru/mod/assign/view.php?id=175703" target="_blank" rel="noreferrer" class="link">
+              Открыть условие на DL →
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="../layout.js" defer></script>
+    <script src="script.js" defer></script>
+  </body>
+</html>

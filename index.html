@@ -1,13 +1,142 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Космический гид</title>
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+  <body data-page="home" data-root="./">
+    <main>
+      <div class="homeContainer">
+
+        <!-- Hero -->
+        <section class="hero">
+          <div class="heroContent">
+            <p class="eyebrow">Галактика Млечный Путь · Солнечная система</p>
+            <h1 class="serif page-title page-title--xl">Космос.<br>Между звездами и планетами.</h1>
+            <p class="page-subtitle page-subtitle--light page-subtitle--mb">
+              Пространство, где рождаются звезды, сталкиваются галактики и вращаются планеты. 
+              Познакомимся с местом, которое мы называем домом во Вселенной, и узнаем, 
+              какие тайны скрывает бескрайний космос.
+            </p>
+            <div class="actions">
+              <a class="button" href="planets/index.html">Изучить планеты →</a>
+              <a class="secondary" href="galaxies/index.html">Мир галактик</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- О Вселенной -->
+        <section class="section">
+          <div class="sectionHeading">
+            <p class="eyebrow">Основы мироздания</p>
+            <h2 class="serif section-heading sectionTitle">Бескрайние просторы Вселенной</h2>
+            <p class="text-lead">
+              Возраст Вселенной составляет около 13,8 миллиардов лет. За это время из плотного горячего 
+              состояния она расширилась до невероятных размеров. Сегодня мы знаем, что космос состоит 
+              не только из привычных нам звезд и планет, но и из загадочной темной материи и темной энергии. 
+              Ученые продолжают исследовать эти загадочные субстанции, которые составляют большую часть массы Вселенной.
+            </p>
+            <a href="https://ru.wikipedia.org/wiki/Вселенная" target="_blank" rel="noreferrer" class="link link--plain">О масштабах — в энциклопедии</a>
+          </div>
+
+          <dl class="timeline">
+            <div class="timelineItem">
+              <dt class="serif"><span>13.8</span> млрд лет</dt>
+              <dd class="text-note">Возраст Вселенной с момента Большого взрыва. За это время она прошла путь от раскаленной плазмы до сложных структур из галактик и звезд.</dd>
+            </div>
+            <div class="timelineItem">
+              <dt class="serif"><span>2</span> трлн</dt>
+              <dd class="text-note">Примерное количество галактик в наблюдаемой Вселенной. Каждая из них содержит миллионы или даже миллиарды звездных систем.</dd>
+            </div>
+            <div class="timelineItem">
+              <dt class="serif"><span>8</span> планет</dt>
+              <dd class="text-note">Вращаются вокруг нашего Солнца в Солнечной системе. Четыре из них — скалистые миры, а остальные — газовые и ледяные гиганты.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Объекты -->
+        <section class="section">
+          <div class="sectionHeadingSplit">
+            <div>
+              <p class="eyebrow">Объекты глубокого космоса</p>
+              <h2 class="serif section-heading sectionTitle">У каждого объекта свой характер</h2>
+            </div>
+            <a href="galaxies/index.html" class="link link--plain">Все галактики →</a>
+          </div>
+          <p class="text-lead sectionLead">
+            Галактики, звезды и планеты — это не просто безмолвные камни в пустоте. 
+            Каждый объект во Вселенной уникален и хранит свою историю, полную загадок и открытий.
+          </p>
+
+          <div class="cards">
+            <article class="home-card">
+              <div class="image-frame imageWrapper">
+                <img src="images/galaxy.jpg" alt="Млечный Путь" class="image-cover cardImage">
+              </div>
+              <h3 class="serif card-title">Наш космический адрес</h3>
+              <p class="text-small">Солнечная система находится в одном из спиральных рукавов Млечного Пути, на расстоянии 26 000 световых лет от центра нашей галактики.</p>
+            </article>
+            <article class="home-card">
+              <div class="image-frame imageWrapper">
+                <img src="images/solar-system.jpg" alt="Солнце" class="image-cover cardImage">
+              </div>
+              <h3 class="serif card-title">Звезда по имени Солнце</h3>
+              <p class="text-small">В центре нашей системы находится желтый карлик, который содержит 99,86% всей массы Солнечной системы и удерживает планеты своим притяжением.</p>
+            </article>
+            <article class="home-card">
+              <div class="image-frame imageWrapper">
+                <img src="images/space.jpg" alt="Туманность" class="image-cover cardImage">
+              </div>
+              <h3 class="serif card-title">За пределами видимого</h3>
+              <p class="text-small">Космос полон загадок: черные дыры, темная материя и экзопланеты, на некоторых из которых ученые надеются обнаружить следы внеземной жизни.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="ctaSection">
+          <h2 class="serif ctaTitle">Готовы к путешествию?</h2>
+          <p class="ctaText">
+            Изучите каждую из восьми планет Солнечной системы: от раскаленного Меркурия до ледяного Нептуна. 
+            Узнайте их размеры, состав атмосферы и главные загадки. Мы собрали самые важные и интересные факты 
+            о наших космических соседях.
+          </p>
+          <ul class="ctaList">
+            <li>Подробные характеристики каждой планеты</li>
+            <li>Сравнение размеров и орбит небесных тел</li>
+            <li>Уникальные особенности газовых гигантов и планет земной группы</li>
+          </ul>
+          <a href="planets/index.html" class="ctaButton">Перейти к планетам →</a>
+        </section>
+
+        <!-- О проекте -->
+        <aside class="note">
+          <div class="noteContent">
+            <p class="eyebrow">Об учебном проекте</p>
+            <h2 class="serif card-title card-title--xl">Космический гид</h2>
+            <p class="text-body">
+              Этот сайт — учебный проект о Солнечной системе и глубоком космосе. 
+              Здесь собрана информация о планетах и масштабах Вселенной. 
+              Интерфейс создан так, чтобы визуально отражать загадочность космического пространства. 
+              Изучение космоса помогает понять наше место в огромном мире и оценить масштабы мироздания.
+            </p>
+            <p class="text-body">
+              Практические работы по верстке и выполненные задания собраны по ссылке ниже.
+            </p>
+            <a href="practice/index.html" class="link link--plain">Открыть практикум →</a>
+          </div>
+          <div class="noteImageWrapper">
+            <img src="images/nebula.jpg" alt="Туманность" class="noteImage">
+          </div>
+        </aside>
+
+      </div>
+    </main>
+    <script src="layout.js" defer></script>
   </body>
 </html>

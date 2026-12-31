@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Задание 3 — Космический гид</title>
+    <link rel="stylesheet" href="../common.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="task3" data-root="../">
+    <main>
+      <div class="page">
+        <a class="back-link" href="../practice/index.html">← Назад к практикуму</a>
+
+        <!-- Шапка -->
+        <section class="page-head">
+          <p class="eyebrow">Практикум · Задание 3</p>
+          <h1 class="serif page-title">Flexbox-анимация</h1>
+          <p class="page-subtitle">
+            Демонстрация работы Flexbox и CSS-переходов (transition/transform).
+          </p>
+        </section>
+
+        <!-- Контент -->
+        <section class="panel padded content">
+          <h2 class="serif section-title">Описание работы</h2>
+          <p>
+            Наведите курсор на сцену, чтобы увидеть, как лягушка подползает к персонажу. 
+            Зажмите мышь (кликните) на сцене, чтобы лягушка превратилась в принцессу.
+          </p>
+
+          <div class="flexWrapper">
+            <div class="flexbox" tabindex="0">
+
+              <div class="manBox">
+                <img src="../images/man.png" alt="Мужчина" class="manImage" />
+                <span class="manLabel">Ты кто?</span>
+              </div>
+
+              <div class="magicBox">
+                <img src="../images/frog.png" alt="Лягушка" class="frogImage" />
+                <img src="../images/woman.png" alt="Принцесса" class="womanImage" />
+                <span class="womanLabel">Принцесса</span>
+              </div>
+
+            </div>
+          </div>
+
+          <p class="hint">
+            При наведении лягушка перемещается с помощью <code>transform: translateX</code>, 
+            а при клике срабатывает свойство <code>flex</code> и поворот.
+          </p>
+        </section>
+
+        <!-- Ссылки -->
+        <section class="links-section">
+          <div class="link-card">
+            <h3>Условие задания</h3>
+            <p>Ознакомиться с полным текстом задания можно в электронной среде.</p>
+            <a 
+              href="https://dl.spbstu.ru/mod/assign/view.php?id=172885" 
+              target="_blank" 
+              rel="noreferrer" 
+              class="link"
+            >
+              Открыть условие на DL →
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </main>
+    <script src="../layout.js" defer></script>
+  </body>
+</html>

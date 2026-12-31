@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Планеты — Космический гид</title>
+    <link rel="stylesheet" href="../common.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="planets" data-root="../">
+    <main>
+      <div class="page page--lg">
+
+        <!-- Шапка -->
+        <section class="page-head page-head--adaptive">
+          <p class="eyebrow">Астрономия · Солнечная система</p>
+          <h1 class="serif page-title page-title--xl page-title--tight">Наш космический дом</h1>
+          <p class="page-subtitle page-subtitle--light page-subtitle--wide">
+            Восемь уникальных миров, вращающихся вокруг нашей звезды. 
+            От раскаленных скалистых пустынь до ледяных газовых гигантов, каждый из них таит в себе удивительные загадки.
+          </p>
+        </section>
+
+        <!-- Земная группа -->
+        <section class="sectionHeader">
+          <h2 class="serif serif--gold section-heading section-heading--md sectionTitle">Планеты земной группы</h2>
+          <p class="text-note sectionDesc">Скалистые миры, расположенные ближе всего к Солнцу. Они имеют твердую поверхность и относительно небольшие размеры.</p>
+        </section>
+
+        <section class="terrestrialList" id="planets-terrestrial"></section>
+
+        <!-- Гиганты -->
+        <section class="sectionHeader sectionHeaderSpaced">
+          <h2 class="serif serif--gold section-heading section-heading--md sectionTitle">Газовые и ледяные гиганты</h2>
+          <p class="text-note sectionDesc">Массивные планеты, состоящие в основном из газов и льдов. Они не имеют твердой поверхности.</p>
+        </section>
+
+        <section class="giantsGrid" id="planets-giants"></section>
+      </div>
+    </main>
+    <script src="../layout.js" defer></script>
+    <script src="script.js" defer></script>
+  </body>
+</html>
