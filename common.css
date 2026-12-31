@@ -145,22 +145,22 @@ body {
   }
 
   .header-logo-text {
-    font-size: 18px;
+    font-size: 16px;
   }
 
   .header-logo-peak {
-    width: 22px;
-    height: 22px;
+    width: 18px;
+    height: 18px;
   }
 
   .header-logo-peak::before {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
   }
 
   .header-logo-peak::after {
-    width: 28px;
-    height: 10px;
+    width: 24px;
+    height: 6px;
   }
 }
 
