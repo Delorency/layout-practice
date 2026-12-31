@@ -25,8 +25,7 @@
     .map((item) => {
       const active = item.page === page;
       const className = active ? 'navLink active' : 'navLink';
-      const current = active ? ' aria-current="page"' : '';
-      return `<a class="${className}" href="${root}${item.href}"${current}>${item.label}</a>`;
+      return `<a class="${className}" href="${root}${item.href}">${item.label}</a>`;
     })
     .join('');
 

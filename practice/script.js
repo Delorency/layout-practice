@@ -47,7 +47,7 @@
         <a class="panel taskCard" href="${task.href}">
           <div class="cardTop">
             <span class="taskNumber">${task.label}</span>${
-              task.badge ? `\n            <span class="badge">${task.badge}</span>` : ''
+              task.badge ? `<span class="badge">${task.badge}</span>` : ''
             }
           </div>
           <h2 class="serif">${task.title}</h2>
@@ -55,5 +55,5 @@
           <span class="arrow">Перейти к заданию →</span>
         </a>`
     )
-    .join('\n');
+    .join('');
 })();

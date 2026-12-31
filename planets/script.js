@@ -62,7 +62,7 @@
   terrestrialContainer.innerHTML = terrestrialPlanets
     .map(
       (planet, index) => `
-          <div class="terrestrialItem${index % 2 !== 0 ? ' reverse' : ''}">
+          <div class="terrestrialItem ${index % 2 !== 0 ? 'reverse' : ''}">
             <div class="imageBox">
               <img src="${planet.image}" alt="${planet.name}" />
             </div>
@@ -75,7 +75,7 @@
             </div>
           </div>`
     )
-    .join('\n');
+    .join('');
 
   giantsContainer.innerHTML = gasGiants
     .map(
@@ -94,5 +94,5 @@
             </div>
           </div>`
     )
-    .join('\n');
+    .join('');
 })();
