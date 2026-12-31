@@ -97,24 +97,28 @@
 }
 
 /* Адаптив */
+@media (max-width: 1000px) {
+  .links a:nth-last-child(-n + 5) {
+    display: none;
+  }
+}
+
 @media (max-width: 900px) {
   .footerInner {
-    flex-direction: column;
-    justify-content: center;
-    text-align: center;
     gap: 15px;
     padding: 25px 15px;
   }
-  
   .links {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
     gap: 10px 15px;
   }
-  
   .copy {
     text-align: center;
     font-size: 12px;
+  }
+}
+
+@media (max-width: 550px) {
+  .links {
+    display: none;
   }
 }

@@ -1,17 +1,31 @@
+import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import styles from './Header.module.css';
 
 export const Header = () => {
+  const [open, setOpen] = useState(false);
+
   return (
-    <header className={styles.header}>
+    <header className={styles.header} data-open={String(open)}>
       {/* Логотип */}
       <Link to="/" className={styles.logo}>
         <span className={styles.logoPeak}></span>
         <span className={styles.logoText}>КОСМОС</span>
       </Link>
-      
+
+      {/* Меню для телефонов */}
+      <button
+        type="button"
+        className={styles.burger}
+        onClick={() => setOpen(!open)}
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
       {/* Навигация */}
-      <nav className={styles.nav}>
+      <nav className={styles.nav} onClick={() => setOpen(false)}>
         <NavLink to="/" className={({ isActive }) => isActive ? `${styles.navLink} ${styles.active}` : styles.navLink}>Главная</NavLink>
         <NavLink to="/galaxies" className={({ isActive }) => isActive ? `${styles.navLink} ${styles.active}` : styles.navLink}>Галактики</NavLink>
         <NavLink to="/planets" className={({ isActive }) => isActive ? `${styles.navLink} ${styles.active}` : styles.navLink}>Планеты</NavLink>
