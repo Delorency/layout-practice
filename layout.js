@@ -52,6 +52,12 @@
     header.dataset.open = header.dataset.open === 'true' ? 'false' : 'true';
   };
 
+  let last = 0;
+  addEventListener('scroll', () => {
+    header.dataset.hidden = String(scrollY > last && scrollY > 80);
+    last = scrollY;
+  }, { passive: true });
+
   const footer = document.createElement('footer');
   footer.className = 'footer';
   footer.innerHTML = `
