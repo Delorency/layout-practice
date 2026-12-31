@@ -40,8 +40,17 @@
       <span class="header-logo-peak"></span>
       <span class="header-logo-text">КОСМОС</span>
     </a>
+    <button class="burger" type="button">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
     <nav class="nav">${navLinks}</nav>
   `;
+
+  header.querySelector('.burger').onclick = () => {
+    header.dataset.open = header.dataset.open === 'true' ? 'false' : 'true';
+  };
 
   const footer = document.createElement('footer');
   footer.className = 'footer';
