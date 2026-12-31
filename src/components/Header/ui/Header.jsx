@@ -1,12 +1,23 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import styles from './Header.module.css';
 
 export const Header = () => {
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const last = useRef(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setHidden(scrollY > last.current && scrollY > 80);
+      last.current = scrollY;
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    return () => removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <header className={styles.header} data-open={String(open)}>
+    <header className={styles.header} data-open={String(open)} data-hidden={String(hidden)}>
       {/* Логотип */}
       <Link to="/" className={styles.logo}>
         <span className={styles.logoPeak}></span>
