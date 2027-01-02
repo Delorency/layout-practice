@@ -1,5 +1,6 @@
-/* Земная группа */
+/* Планеты Солнечной системы */
 (() => {
+  /* Земная группа */
   const terrestrialPlanets = [
     {
       name: 'Меркурий',
@@ -62,37 +63,38 @@
   terrestrialContainer.innerHTML = terrestrialPlanets
     .map(
       (planet, index) => `
-          <div class="terrestrialItem ${index % 2 !== 0 ? 'reverse' : ''}">
-            <div class="imageBox">
-              <img src="${planet.image}" alt="${planet.name}" />
-            </div>
-            <div class="textBox">
-              <h3 class="serif card-title card-title--2xl">${planet.name}</h3>
-              <p class="text-body text--light">${planet.text}</p>
-              <ul class="factsList">
-                ${planet.facts.map((fact) => `<li>${fact}</li>`).join('')}
-              </ul>
-            </div>
-          </div>`
+        <article class="card planetRow${index % 2 !== 0 ? ' reverse' : ''}">
+          <div class="planetMedia">
+            <img src="${planet.image}" alt="${planet.name}" loading="lazy" />
+          </div>
+          <div class="cardBody">
+            <span class="cardTag">Планета ${String(index + 1).padStart(2, '0')}</span>
+            <h3 class="serif card-title card-title--2xl">${planet.name}</h3>
+            <p class="text-body text--light">${planet.text}</p>
+            <ul class="cardFacts">
+              ${planet.facts.map((fact) => `<li>${fact}</li>`).join('')}
+            </ul>
+          </div>
+        </article>`
     )
     .join('');
 
   giantsContainer.innerHTML = gasGiants
     .map(
-      (planet) => `
-          <div class="giantCard">
-            <div class="giantGlow"></div>
-            <div class="giantImage">
-              <img src="${planet.image}" alt="${planet.name}" />
-            </div>
-            <div class="giantContent">
-              <h3 class="serif card-title card-title--lg">${planet.name}</h3>
-              <p class="text-small">${planet.text}</p>
-              <div class="giantFacts">
-                ${planet.facts.map((fact) => `<span>${fact}</span>`).join('')}
-              </div>
-            </div>
-          </div>`
+      (planet, index) => `
+        <article class="card">
+          <div class="image-frame cardMedia giantMedia">
+            <img src="${planet.image}" alt="${planet.name}" class="cardImage" loading="lazy" />
+          </div>
+          <div class="cardBody">
+            <span class="cardTag">Гигант ${String(index + 1).padStart(2, '0')}</span>
+            <h3 class="serif card-title">${planet.name}</h3>
+            <p class="text-small">${planet.text}</p>
+            <ul class="cardFacts">
+              ${planet.facts.map((fact) => `<li>${fact}</li>`).join('')}
+            </ul>
+          </div>
+        </article>`
     )
     .join('');
 })();
