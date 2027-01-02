@@ -1,88 +1,46 @@
-/* Hero */
-.hero {
-  max-width: 900px;
-  margin-left: auto;
-  margin-right: auto;
-}
+/* Страница «Галактики»: статья с иллюстрацией.
+   Общие стили (шапка-баннер, разделы, eyebrow, карточки) — в common.css */
 
-.sectionTitle {
-  margin-bottom: 30px;
-}
-
-/* Статья */
-.contentSection {
+/* Статья: текст и иллюстрация */
+.articleGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: center;
-  margin-bottom: 120px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 48px;
+  align-items: start;
 }
 
-.textBlock p {
-  margin-bottom: 20px;
-}
-
-.imageWrapper {
-  border-radius: 8px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-}
-
-/* Карточки */
-.cardsSection {
-  margin-bottom: 80px;
-}
-
-.cardsGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
-  margin-top: 40px;
-}
-
-.galactic-card {
-  overflow: hidden;
-  transition: transform 0.3s ease, border-color 0.3s ease;
-}
-
-.galactic-card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(192, 132, 252, 0.3);
-}
-
-.cardImage {
-  transition: transform 0.5s ease;
-}
-
-.galactic-card:hover .cardImage {
-  transform: scale(1.05);
-}
-
-.cardTitle {
-  margin-bottom: 15px;
-}
-
-/* Ресурсы */
-.linksSection {
-  margin-top: 80px;
-  padding-top: 40px;
-  border-top: 1px solid var(--color-border-strong);
-}
-
-.resourceList {
-  list-style: none;
-  padding: 0;
+.articleText {
   display: flex;
   flex-direction: column;
-  gap: 15px;
-  margin-top: 20px;
+  gap: 18px;
 }
 
-.resourceList li {
-  font-size: 18px;
+.figureBox {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-/* Адаптив */
+.figureBox .image-frame {
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+}
+
+.figureBox figcaption {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* ===== Адаптив ===== */
 @media (max-width: 900px) {
-  .contentSection { grid-template-columns: 1fr; gap: 40px; }
-  .cardsGrid { grid-template-columns: 1fr; }
+  .articleGrid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .figureBox .image-frame {
+    aspect-ratio: 16 / 10;
+  }
 }
