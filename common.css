@@ -488,25 +488,6 @@ body {
   --hero-veil-mid: 0.8;
 }
 
-.heroSky {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.75;
-  background-image:
-    radial-gradient(1.6px 1.6px at 30px 40px, rgba(255, 255, 255, 0.9), transparent),
-    radial-gradient(1.4px 1.4px at 140px 110px, rgba(255, 255, 255, 0.6), transparent),
-    radial-gradient(1.2px 1.2px at 220px 60px, rgba(192, 132, 252, 0.85), transparent),
-    radial-gradient(1.2px 1.2px at 80px 180px, rgba(251, 191, 36, 0.7), transparent);
-  background-size: 280px 240px;
-  animation: heroTwinkle 7s ease-in-out infinite alternate;
-}
-
-@keyframes heroTwinkle {
-  from { opacity: 0.45; }
-  to { opacity: 0.85; }
-}
-
 .heroContent {
   position: relative;
   z-index: 1;
@@ -1183,23 +1164,4 @@ body {
   .eyebrow {
     letter-spacing: 1.4px;
   }
-}
-
-/* Мягкая анимация звезд для тех, кто не против движения */
-@media (prefers-reduced-motion: reduce) {
-  .heroSky {
-    animation: none;
-  }
-
-  .card,
-  .link-card {
-    transition: none;
-  }
-}
-
-/* Видимый фокус для навигации с клавиатуры */
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
 }

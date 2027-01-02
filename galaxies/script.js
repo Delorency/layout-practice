@@ -29,7 +29,7 @@
         (card) => `
           <article class="card">
             <div class="image-frame cardMedia">
-              <img src="${card.image}" alt="${card.name}" class="image-cover cardImage" loading="lazy" />
+              <img src="${card.image}" alt="${card.name}" class="image-cover cardImage" />
             </div>
             <div class="cardBody">
               <h3 class="serif card-title">${card.name}</h3>

@@ -1,4 +1,3 @@
-/* Данные главной страницы: факты о Вселенной, карточки объектов и разделы проекта */
 (() => {
   /* Цифры о Вселенной */
   const facts = [
@@ -90,7 +89,7 @@
         (object) => `
           <article class="card">
             <div class="image-frame cardMedia">
-              <img src="${object.image}" alt="${object.alt}" class="image-cover cardImage" loading="lazy" />
+              <img src="${object.image}" alt="${object.alt}" class="image-cover cardImage" />
             </div>
             <div class="cardBody">
               <span class="cardTag">${object.tag}</span>

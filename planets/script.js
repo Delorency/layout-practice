@@ -78,7 +78,7 @@
         return `
         <article class="card planetRow${index % 2 !== 0 ? ' reverse' : ''}${isGiant ? ' planetRow--giant' : ''}">
           <div class="planetStage">
-            <img src="${planet.image}" alt="${planet.name}" loading="lazy" />
+            <img src="${planet.image}" alt="${planet.name}" />
           </div>
           <div class="cardBody">
             <span class="cardTag">${isGiant ? 'Гигант' : 'Планета'} ${String(index + 1).padStart(2, '0')}</span>
