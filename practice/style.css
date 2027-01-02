@@ -1,82 +1,9 @@
-/* Сетка */
-.tasksGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px;
-}
-
-/* Карточка задания */
+/* Страница «Практика»: сетка и карточки заданий.
+   Общие стили (eyebrow, заголовки, карточки, сетки) — в common.css */
 .taskCard {
-  padding: 40px;
   text-decoration: none;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.3s, border-color 0.3s;
 }
 
-.taskCard:hover {
-  transform: translateY(-5px);
-  border-color: rgba(251, 191, 36, 0.4);
-}
-
-.cardTop {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.taskNumber {
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: 600;
-  color: var(--color-accent-alt);
-}
-
-.badge {
-  background: rgba(251, 191, 36, 0.1);
-  color: var(--color-accent);
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 12px;
-  font-weight: 600;
-  border: 1px solid rgba(251, 191, 36, 0.2);
-}
-
-.taskCard h2 {
-  font-size: 24px;
-  margin-bottom: 15px;
-}
-
-.taskCard p {
-  color: var(--color-text-muted);
-  line-height: 1.6;
-  font-size: 15px;
-  margin-bottom: 30px;
-  flex-grow: 1;
-}
-
-.arrow {
-  color: var(--color-accent);
-  font-weight: 600;
-  font-size: 15px;
-  display: inline-block;
-}
-
-/* Адаптив */
-@media (max-width: 900px) {
-  .tasksGrid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 600px) {
-  .taskCard {
-    padding: 25px;
-  }
-
-  .taskCard h2 {
-    font-size: 22px;
-  }
+.taskCard .link {
+  align-self: flex-start;
 }

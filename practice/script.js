@@ -44,15 +44,17 @@
   container.innerHTML = tasks
     .map(
       (task) => `
-        <a class="panel taskCard" href="${task.href}">
-          <div class="cardTop">
-            <span class="taskNumber">${task.label}</span>${
-              task.badge ? `<span class="badge">${task.badge}</span>` : ''
-            }
+        <a class="card taskCard" href="${task.href}">
+          <div class="cardBody">
+            <div class="cardTop">
+              <span class="cardTag">${task.label}</span>${
+                task.badge ? `<span class="cardMeta">${task.badge}</span>` : ''
+              }
+            </div>
+            <h2 class="serif card-title">${task.title}</h2>
+            <p class="text-small">${task.text}</p>
+            <span class="link">Перейти к заданию →</span>
           </div>
-          <h2 class="serif">${task.title}</h2>
-          <p>${task.text}</p>
-          <span class="arrow">Перейти к заданию →</span>
         </a>`
     )
     .join('');
