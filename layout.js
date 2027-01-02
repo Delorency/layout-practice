@@ -48,12 +48,29 @@
     <nav class="nav">${navLinks}</nav>
   `;
 
-  header.querySelector('.burger').onclick = () => {
-    header.dataset.open = header.dataset.open === 'true' ? 'false' : 'true';
-  };
+  const burger = header.querySelector('.burger');
 
   let last = 0;
+
+  const setOpen = (open) => {
+    header.dataset.open = String(open);
+    /* Открытое меню всегда остаётся на экране: сбрасываем скрытие и точку отсчёта скролла */
+    if (open) {
+      header.dataset.hidden = 'false';
+      last = scrollY;
+    }
+  };
+
+  burger.onclick = () => {
+    setOpen(header.dataset.open !== 'true');
+  };
+
   addEventListener('scroll', () => {
+    /* Пока меню открыто, шапку не прячем */
+    if (header.dataset.open === 'true') {
+      last = scrollY;
+      return;
+    }
     header.dataset.hidden = String(scrollY > last && scrollY > 80);
     last = scrollY;
   }, { passive: true });
