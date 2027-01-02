@@ -39,17 +39,6 @@
   filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.55));
 }
 
-/* Тонкое кольцо-орбита за планетой */
-.planetRing {
-  position: absolute;
-  width: 100%;
-  max-width: 380px;
-  aspect-ratio: 1;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 50%;
-  box-shadow: 0 0 0 26px rgba(192, 132, 252, 0.04);
-}
-
 .planetRow .cardBody {
   gap: 16px;
   padding: 44px;
@@ -66,10 +55,6 @@
 
 .planetRow--giant .planetStage img {
   max-width: 420px;
-}
-
-.planetRow--giant .planetRing {
-  max-width: 480px;
 }
 
 /* Планета справа */
@@ -118,7 +103,7 @@
 
 /* ===== Адаптив ===== */
 
-/* Планета над текстом: кольца-орбиты убираем, свечение остаётся */
+/* Планета над текстом, свечение остаётся */
 @media (max-width: 900px) {
   .planetRow,
   .planetRow.reverse {
@@ -133,10 +118,6 @@
     border-right: 0;
     border-left: 0;
     border-bottom: 1px solid var(--color-border);
-  }
-
-  .planetRing {
-    display: none;
   }
 
   .planetRow .planetStage img,

@@ -78,7 +78,6 @@
         return `
         <article class="card planetRow${index % 2 !== 0 ? ' reverse' : ''}${isGiant ? ' planetRow--giant' : ''}">
           <div class="planetStage">
-            <span class="planetRing" aria-hidden="true"></span>
             <img src="${planet.image}" alt="${planet.name}" loading="lazy" />
           </div>
           <div class="cardBody">
