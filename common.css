@@ -10,7 +10,6 @@
   --color-accent: #fbbf24;
   --color-accent-hover: #fcd34d;
   --color-accent-alt: #c084fc;
-  --color-accent-alt-soft: #d8b4fe;
 
   --color-border: rgba(255, 255, 255, 0.05);
   --color-border-strong: rgba(255, 255, 255, 0.1);
@@ -413,14 +412,6 @@ body {
   margin-bottom: 40px;
 }
 
-.page-head--spacious {
-  margin-bottom: 100px;
-}
-
-.page-head--adaptive {
-  margin-bottom: 100px;
-}
-
 /* ===== Контейнер контента под шапкой =====
    Один и тот же на всех страницах: max-width 1100, единые отступы и ритм разделов */
 .pageBody {
@@ -571,10 +562,6 @@ body {
   color: var(--color-accent);
 }
 
-.serif--purple {
-  color: var(--color-accent-alt);
-}
-
 /* Заголовок страницы */
 .page-title {
   font-size: 48px;
@@ -585,10 +572,6 @@ body {
   font-size: 64px;
   line-height: 1.1;
   margin-bottom: 30px;
-}
-
-.page-title--tight {
-  margin-bottom: 25px;
 }
 
 /* Подзаголовок */
@@ -604,14 +587,6 @@ body {
   color: var(--color-text-light);
 }
 
-.page-subtitle--wide {
-  max-width: 800px;
-}
-
-.page-subtitle--mb {
-  margin-bottom: 40px;
-}
-
 /* Заголовок раздела — единый стиль на всех страницах */
 .section-heading,
 .section-title {
@@ -623,25 +598,13 @@ body {
   overflow-wrap: break-word;
 }
 
-.section-heading--md {
-  font-size: 30px;
-}
-
 /* Заголовок карточки */
 .card-title {
   font-size: 24px;
 }
 
-.card-title--lg {
-  font-size: 28px;
-}
-
 .card-title--xl {
   font-size: 36px;
-}
-
-.card-title--2xl {
-  font-size: 40px;
 }
 
 /* Длинные заголовки не должны вылезать за карточку на узких экранах */
@@ -855,10 +818,6 @@ body {
   padding: 40px;
 }
 
-.padded--sm {
-  padding: 30px;
-}
-
 /* Изображения */
 .image-frame {
   width: 100%;
@@ -988,10 +947,6 @@ body {
     padding: 60px 20px;
   }
 
-  .page-head--adaptive {
-    margin-bottom: 60px;
-  }
-
   .page-title {
     font-size: 38px;
   }
@@ -1035,10 +990,6 @@ body {
     padding: 40px 15px;
   }
 
-  .page-head--adaptive {
-    margin-bottom: 40px;
-  }
-
   .page-title {
     font-size: 32px;
   }
@@ -1056,24 +1007,12 @@ body {
     font-size: 30px;
   }
 
-  .section-heading--md {
-    font-size: 26px;
-  }
-
   .card-title {
     font-size: 22px;
   }
 
-  .card-title--lg {
-    font-size: 25px;
-  }
-
   .card-title--xl {
     font-size: 32px;
-  }
-
-  .card-title--2xl {
-    font-size: 34px;
   }
 
   .pageBody {
@@ -1104,8 +1043,7 @@ body {
   }
 
   .padded,
-  .padded--md,
-  .padded--sm {
+  .padded--md {
     padding: 20px;
   }
 }
@@ -1130,16 +1068,8 @@ body {
     font-size: 20px;
   }
 
-  .card-title--lg {
-    font-size: 22px;
-  }
-
   .card-title--xl {
     font-size: 26px;
-  }
-
-  .card-title--2xl {
-    font-size: 28px;
   }
 
   .hero {
