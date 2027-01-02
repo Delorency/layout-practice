@@ -8,33 +8,34 @@
     <link rel="stylesheet" href="common.css" />
     <link rel="stylesheet" href="style.css" />
     <script src="layout.js" defer></script>
+    <script src="script.js" defer></script>
   </head>
   <body data-page="home" data-root="./">
     <main>
-      <div class="homeContainer">
-
-        <!-- Hero -->
-        <section class="hero">
-          <div class="heroContent">
-            <p class="eyebrow">Галактика Млечный Путь · Солнечная система</p>
-            <h1 class="serif page-title page-title--xl">Космос.<br>Между звездами и планетами.</h1>
-            <p class="page-subtitle page-subtitle--light page-subtitle--mb">
-              Пространство, где рождаются звезды, сталкиваются галактики и вращаются планеты. 
-              Познакомимся с местом, которое мы называем домом во Вселенной, и узнаем, 
-              какие тайны скрывает бескрайний космос.
-            </p>
-            <div class="actions">
-              <a class="button" href="planets/index.html">Изучить планеты →</a>
-              <a class="secondary" href="galaxies/index.html">Мир галактик</a>
-            </div>
+      <!-- Шапка-баннер -->
+      <section class="hero">
+        <div class="heroSky" aria-hidden="true"></div>
+        <div class="heroContent">
+          <p class="eyebrow">Галактика Млечный Путь · Солнечная система</p>
+          <h1 class="serif page-title page-title--xl">Космос.<br>Между звездами и планетами.</h1>
+          <p class="page-subtitle page-subtitle--light">
+            Пространство, где рождаются звезды, сталкиваются галактики и вращаются планеты. 
+            Познакомимся с местом, которое мы называем домом во Вселенной, и узнаем, 
+            какие тайны скрывает бескрайний космос.
+          </p>
+          <div class="actions">
+            <a class="button" href="planets/index.html">Изучить планеты →</a>
+            <a class="button button--ghost" href="galaxies/index.html">Мир галактик</a>
           </div>
-        </section>
+        </div>
+      </section>
 
+      <div class="pageBody">
         <!-- О Вселенной -->
-        <section class="section">
-          <div class="sectionHeading">
+        <section class="sectionBlock">
+          <div class="sectionHead">
             <p class="eyebrow">Основы мироздания</p>
-            <h2 class="serif section-heading sectionTitle">Бескрайние просторы Вселенной</h2>
+            <h2 class="serif section-heading">Бескрайние просторы Вселенной</h2>
             <p class="text-lead">
               Возраст Вселенной составляет около 13,8 миллиардов лет. За это время из плотного горячего 
               состояния она расширилась до невероятных размеров. Сегодня мы знаем, что космос состоит 
@@ -44,75 +45,39 @@
             <a href="https://ru.wikipedia.org/wiki/Вселенная" target="_blank" rel="noreferrer" class="link link--plain">О масштабах — в энциклопедии</a>
           </div>
 
-          <dl class="timeline">
-            <div class="timelineItem">
-              <dt class="serif"><span>13.8</span> млрд лет</dt>
-              <dd class="text-note">Возраст Вселенной с момента Большого взрыва. За это время она прошла путь от раскаленной плазмы до сложных структур из галактик и звезд.</dd>
-            </div>
-            <div class="timelineItem">
-              <dt class="serif"><span>2</span> трлн</dt>
-              <dd class="text-note">Примерное количество галактик в наблюдаемой Вселенной. Каждая из них содержит миллионы или даже миллиарды звездных систем.</dd>
-            </div>
-            <div class="timelineItem">
-              <dt class="serif"><span>8</span> планет</dt>
-              <dd class="text-note">Вращаются вокруг нашего Солнца в Солнечной системе. Четыре из них — скалистые миры, а остальные — газовые и ледяные гиганты.</dd>
-            </div>
-          </dl>
+          <div class="cardGrid" id="home-facts"></div>
         </section>
 
-        <!-- Объекты -->
-        <section class="section">
-          <div class="sectionHeadingSplit">
-            <div>
+        <!-- Объекты глубокого космоса -->
+        <section class="sectionBlock">
+          <div class="sectionHeadSplit">
+            <div class="sectionHead">
               <p class="eyebrow">Объекты глубокого космоса</p>
-              <h2 class="serif section-heading sectionTitle">У каждого объекта свой характер</h2>
+              <h2 class="serif section-heading">У каждого объекта свой характер</h2>
             </div>
             <a href="galaxies/index.html" class="link link--plain">Все галактики →</a>
           </div>
-          <p class="text-lead sectionLead">
+
+          <p class="text-lead">
             Галактики, звезды и планеты — это не просто безмолвные камни в пустоте. 
             Каждый объект во Вселенной уникален и хранит свою историю, полную загадок и открытий.
           </p>
 
-          <div class="cards">
-            <article class="home-card">
-              <div class="image-frame imageWrapper">
-                <img src="images/galaxy.jpg" alt="Млечный Путь" class="image-cover cardImage">
-              </div>
-              <h3 class="serif card-title">Наш космический адрес</h3>
-              <p class="text-small">Солнечная система находится в одном из спиральных рукавов Млечного Пути, на расстоянии 26 000 световых лет от центра нашей галактики.</p>
-            </article>
-            <article class="home-card">
-              <div class="image-frame imageWrapper">
-                <img src="images/solar-system.jpg" alt="Солнце" class="image-cover cardImage">
-              </div>
-              <h3 class="serif card-title">Звезда по имени Солнце</h3>
-              <p class="text-small">В центре нашей системы находится желтый карлик, который содержит 99,86% всей массы Солнечной системы и удерживает планеты своим притяжением.</p>
-            </article>
-            <article class="home-card">
-              <div class="image-frame imageWrapper">
-                <img src="images/space.jpg" alt="Туманность" class="image-cover cardImage">
-              </div>
-              <h3 class="serif card-title">За пределами видимого</h3>
-              <p class="text-small">Космос полон загадок: черные дыры, темная материя и экзопланеты, на некоторых из которых ученые надеются обнаружить следы внеземной жизни.</p>
-            </article>
-          </div>
+          <div class="cardGrid" id="home-objects"></div>
         </section>
 
-        <!-- CTA -->
-        <section class="ctaSection">
-          <h2 class="serif ctaTitle">Готовы к путешествию?</h2>
-          <p class="ctaText">
-            Изучите каждую из восьми планет Солнечной системы: от раскаленного Меркурия до ледяного Нептуна. 
-            Узнайте их размеры, состав атмосферы и главные загадки. Мы собрали самые важные и интересные факты 
-            о наших космических соседях.
-          </p>
-          <ul class="ctaList">
-            <li>Подробные характеристики каждой планеты</li>
-            <li>Сравнение размеров и орбит небесных тел</li>
-            <li>Уникальные особенности газовых гигантов и планет земной группы</li>
-          </ul>
-          <a href="planets/index.html" class="ctaButton">Перейти к планетам →</a>
+        <!-- Навигация по проекту -->
+        <section class="sectionBlock">
+          <div class="sectionHead">
+            <p class="eyebrow">Навигация по проекту</p>
+            <h2 class="serif section-heading">Куда отправиться дальше</h2>
+            <p class="text-lead">
+              Три раздела — три взгляда на космос: далекие галактики, планеты Солнечной системы 
+              и учебные работы по верстке, собранные в практикуме.
+            </p>
+          </div>
+
+          <div class="cardGrid" id="home-routes"></div>
         </section>
 
         <!-- О проекте -->
@@ -132,10 +97,9 @@
             <a href="practice/index.html" class="link link--plain">Открыть практикум →</a>
           </div>
           <div class="noteImageWrapper">
-            <img src="images/nebula.jpg" alt="Туманность" class="noteImage">
+            <img src="images/nebula.jpg" alt="Туманность" class="noteImage" loading="lazy">
           </div>
         </aside>
-
       </div>
     </main>
   </body>

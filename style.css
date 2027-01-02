@@ -1,262 +1,54 @@
-/* Каркас */
-.homeContainer {
-  font-family: var(--font-sans);
-  color: var(--color-text);
-  background-color: var(--color-bg);
-  min-height: 100vh;
-}
+/* Главная страница: цифры о Вселенной, карточки объектов, навигация по проекту и блок о проекте.
+   Общие стили (шапка-баннер, разделы, eyebrow, карточки) — в common.css */
 
-/* Hero */
-.hero {
-  background-image: linear-gradient(rgba(11, 9, 20, 0.6), rgba(11, 9, 20, 0.95)), url('images/space.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  padding: 160px 20px;
-  min-height: 80vh;
-  display: flex;
-  align-items: center;
-}
-
-.heroContent {
-  max-width: 900px;
-  margin: 0 auto;
-  width: 100%;
-  text-align: center;
-}
-
-.actions {
-  display: flex;
+/* ===== Цифры о Вселенной ===== */
+.factCard .cardBody {
   gap: 20px;
-  align-items: center;
-  justify-content: center;
+  padding: 32px 28px;
 }
 
-.button {
-  display: inline-block;
-  background-color: var(--color-accent);
-  color: var(--color-bg);
-  padding: 16px 32px;
-  text-decoration: none;
-  border-radius: 4px;
-  font-weight: 600;
+.factValue {
+  font-family: var(--font-serif);
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.factValue small {
+  font-family: var(--font-sans);
   font-size: 16px;
-  transition: background-color 0.3s;
+  font-weight: 400;
+  color: var(--color-text-light);
 }
 
-.button:hover {
-  background-color: var(--color-accent-hover);
-}
-
-.secondary {
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-  padding-bottom: 4px;
-  transition: border-color 0.3s;
-}
-
-.secondary:hover {
-  border-color: #ffffff;
-}
-
-/* Секции */
-.section {
-  max-width: 1100px;
-  margin: 120px auto;
-  padding: 0 20px;
-}
-
-.sectionHeading {
-  max-width: 800px;
-  margin: 0 auto 60px;
-  text-align: center;
-}
-
-.sectionTitle {
-  margin-bottom: 20px;
-}
-
-.sectionLead {
-  max-width: 800px;
-  margin-bottom: 40px;
-}
-
-/* Таймлайн */
-.timeline {
-  max-width: 800px;
-  margin: 0 auto;
+.factCard .text-note {
+  padding-top: 20px;
   border-top: 1px solid var(--color-border-strong);
 }
 
-.timelineItem {
-  display: flex;
-  padding: 30px 0;
-  border-bottom: 1px solid var(--color-border-strong);
-}
-
-.timelineItem dt {
-  flex: 0 0 250px;
-  font-size: 24px;
-}
-
-.timelineItem dt span {
-  color: var(--color-accent);
-  font-size: 36px;
-  font-weight: bold;
-  margin-right: 10px;
-}
-
-.timelineItem dd {
-  padding-top: 8px;
-}
-
-/* Карточки */
-.sectionHeadingSplit {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-bottom: 20px;
-  border-bottom: 1px solid var(--color-border-strong);
-  padding-bottom: 20px;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
-}
-
-.home-card h3 {
-  margin: 20px 0 10px;
-}
-
-.imageWrapper {
-  border-radius: 4px;
-}
-
-.cardImage {
-  transition: transform 0.5s;
-}
-
-.home-card:hover .cardImage {
-  transform: scale(1.05);
-}
-
-/* CTA */
-.ctaSection {
-  max-width: 800px;
-  margin: 0 auto 80px;
-  padding: 60px 40px;
-  background: linear-gradient(135deg, rgba(45, 27, 78, 0.6) 0%, rgba(11, 9, 20, 0.9) 100%);
-  border: 1px solid rgba(192, 132, 252, 0.3);
-  border-radius: 12px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.ctaSection::before {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle, rgba(192, 132, 252, 0.15) 0%, transparent 60%);
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-.ctaTitle {
-  font-size: 36px;
-  margin-bottom: 15px;
-  position: relative;
-  z-index: 1;
-}
-
-.ctaText {
-  font-size: 17px;
-  color: var(--color-accent-alt-soft);
-  line-height: 1.6;
-  margin-bottom: 30px;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-  position: relative;
-  z-index: 1;
-}
-
-.ctaButton {
-  display: inline-block;
-  background-color: var(--color-accent-alt);
-  color: var(--color-bg);
-  padding: 16px 40px;
-  text-decoration: none;
-  border-radius: 4px;
-  font-weight: 700;
-  font-size: 16px;
-  transition: background-color 0.3s, transform 0.3s;
-  position: relative;
-  z-index: 1;
-}
-
-.ctaButton:hover {
-  background-color: #ffffff;
-  transform: translateY(-2px);
-}
-
-.ctaList {
-  list-style: none;
-  padding: 0;
-  margin: 0 auto 30px auto;
-  max-width: 500px;
-  text-align: left;
-  position: relative;
-  z-index: 1;
-}
-
-.ctaList li {
-  color: var(--color-accent-alt-soft);
-  font-size: 16px;
-  line-height: 1.6;
-  margin-bottom: 10px;
-  padding-left: 25px;
-  position: relative;
-}
-
-.ctaList li::before {
-  content: "✦";
-  position: absolute;
-  left: 0;
-  color: var(--color-accent);
-}
-
-/* О проекте */
+/* ===== О проекте ===== */
 .note {
-  background: var(--color-surface);
-  max-width: 1000px;
-  margin: 0 auto 120px;
-  padding: 60px;
-  border-radius: 12px;
-  border: 1px solid var(--color-border);
   display: flex;
   align-items: center;
   gap: 60px;
+  padding: 60px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
 }
 
 .noteContent {
   flex: 1;
-  text-align: left;
+  min-width: 0;
 }
 
-.note h2 {
+.noteContent h2 {
   margin-bottom: 20px;
 }
 
-.note p {
-  margin-bottom: 30px;
+.noteContent p {
+  margin-bottom: 24px;
 }
 
 .noteImageWrapper {
@@ -268,43 +60,33 @@
 .noteImage {
   width: 100%;
   max-width: 400px;
-  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
   border-radius: 12px;
+  border: 1px solid var(--color-border-strong);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
-/* Адаптив */
+/* ===== Адаптив ===== */
 @media (max-width: 900px) {
-  .cards { grid-template-columns: 1fr; gap: 40px; }
-  .timelineItem { flex-direction: column; gap: 10px; }
-  .timelineItem dt { flex: none; }
-  .sectionHeadingSplit { flex-direction: column; align-items: flex-start; gap: 20px; }
-
-  .sectionHeading {
-    text-align: left;
-  }
-
-  .hero {
-    padding: 100px 20px;
-  }
-
   .note {
     flex-direction: column;
-    padding: 40px 20px;
-    margin: 0 20px 80px;
+    align-items: stretch;
+    gap: 40px;
+    padding: 40px 25px;
   }
+
   .noteImageWrapper {
-    margin-top: 20px;
+    width: 100%;
   }
 }
 
 @media (max-width: 600px) {
-  .actions { flex-direction: column; align-items: center; }
-  .ctaSection { padding: 40px 20px; margin: 0 20px 60px; }
-  .ctaTitle { font-size: 28px; }
+  .factCard .cardBody {
+    padding: 26px 22px;
+  }
 
-  .hero {
-    padding-top: 60px;
-    padding-bottom: 60px;
+  .factValue {
+    font-size: 36px;
   }
 }
