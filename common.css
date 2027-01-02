@@ -612,6 +612,7 @@ body {
   font-size: clamp(28px, 3.4vw, 40px);
   line-height: 1.2;
   font-weight: 700;
+  overflow-wrap: break-word;
 }
 
 .section-heading--md {
@@ -620,19 +621,27 @@ body {
 
 /* Заголовок карточки */
 .card-title {
-  font-size: 24px;
+  font-size: clamp(19px, 5vw, 24px);
 }
 
 .card-title--lg {
-  font-size: 28px;
+  font-size: clamp(21px, 6vw, 28px);
 }
 
 .card-title--xl {
-  font-size: 36px;
+  font-size: clamp(24px, 7.6vw, 36px);
 }
 
 .card-title--2xl {
-  font-size: 40px;
+  font-size: clamp(24px, 8vw, 40px);
+}
+
+/* Длинные заголовки не должны вылезать за карточку на узких экранах */
+.card-title,
+.section-heading,
+.section-title,
+.page-title {
+  overflow-wrap: break-word;
 }
 
 /* Абзацы */
@@ -698,7 +707,7 @@ body {
 .cardGrid {
   display: grid;
   gap: 24px;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
 }
 
 .cardGrid--two {
@@ -1021,10 +1030,6 @@ body {
     gap: 56px;
   }
 
-  .card-title--2xl {
-    font-size: 32px;
-  }
-
   .cardBody,
   .link-card {
     padding: 22px;
@@ -1043,6 +1048,32 @@ body {
   .padded--md,
   .padded--sm {
     padding: 20px;
+  }
+}
+
+/* Очень узкие экраны (телефон в портретной ориентации, узкая колонка) */
+@media (max-width: 400px) {
+  .pageBody {
+    padding: 36px 12px 56px;
+    gap: 44px;
+  }
+
+  .sectionBlock {
+    gap: 26px;
+  }
+
+  .cardBody,
+  .link-card {
+    padding: 18px;
+  }
+
+  .cardGrid,
+  .links-section {
+    gap: 16px;
+  }
+
+  .eyebrow {
+    letter-spacing: 1.4px;
   }
 }
 
