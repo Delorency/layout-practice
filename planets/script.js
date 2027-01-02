@@ -1,6 +1,5 @@
-/* Планеты Солнечной системы */
 (() => {
-  /* Земная группа */
+
   const terrestrialPlanets = [
     {
       name: 'Меркурий',
@@ -32,7 +31,6 @@
     }
   ];
 
-  /* Гиганты */
   const gasGiants = [
     {
       name: 'Юпитер',
@@ -64,7 +62,6 @@
     }
   ];
 
-  /* Диаметр Юпитера — эталон для шкалы сравнения */
   const JUPITER_DIAMETER = 139820;
 
   const sizeShare = (diameter) => Math.round((diameter / JUPITER_DIAMETER) * 1000) / 10;

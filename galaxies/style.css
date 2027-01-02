@@ -1,4 +1,3 @@
-/* Статья: текст и иллюстрация */
 .articleGrid {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
@@ -30,7 +29,6 @@
   color: var(--color-text-muted);
 }
 
-/* ===== Адаптив ===== */
 @media (max-width: 900px) {
   .articleGrid {
     grid-template-columns: 1fr;

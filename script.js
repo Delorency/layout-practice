@@ -1,5 +1,5 @@
 (() => {
-  /* Цифры о Вселенной */
+
   const facts = [
     {
       value: '13.8',
@@ -18,7 +18,6 @@
     }
   ];
 
-  /* Объекты глубокого космоса */
   const objects = [
     {
       image: 'images/galaxy.jpg',
@@ -43,7 +42,6 @@
     }
   ];
 
-  /* Разделы сайта */
   const routes = [
     {
       title: 'Галактики',
@@ -65,7 +63,6 @@
     }
   ];
 
-  /* Цифры о Вселенной */
   const factsBox = document.getElementById('home-facts');
   if (factsBox) {
     factsBox.innerHTML = facts
@@ -81,7 +78,6 @@
       .join('');
   }
 
-  /* Объекты глубокого космоса */
   const objectsBox = document.getElementById('home-objects');
   if (objectsBox) {
     objectsBox.innerHTML = objects
@@ -101,7 +97,6 @@
       .join('');
   }
 
-  /* Разделы сайта */
   const routesBox = document.getElementById('home-routes');
   if (routesBox) {
     routesBox.innerHTML = routes

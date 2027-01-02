@@ -1,4 +1,3 @@
-/* Общие шапка и подвал */
 (() => {
   const root = document.body.dataset.root || './';
   const page = document.body.dataset.page || '';
@@ -54,7 +53,7 @@
 
   const setOpen = (open) => {
     header.dataset.open = String(open);
-    /* Открытое меню всегда остаётся на экране: сбрасываем скрытие и точку отсчёта скролла */
+
     if (open) {
       header.dataset.hidden = 'false';
       last = scrollY;
@@ -66,7 +65,7 @@
   };
 
   addEventListener('scroll', () => {
-    /* Пока меню открыто, шапку не прячем */
+
     if (header.dataset.open === 'true') {
       last = scrollY;
       return;

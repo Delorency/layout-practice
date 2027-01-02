@@ -1,11 +1,9 @@
-/* Список планет: одна планета — одна широкая карточка */
 .planetList {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
-/* Карточка планеты: планета крупно на «сцене» + текст */
 .planetRow {
   display: grid;
   grid-template-columns: 1fr 1.08fr;
@@ -37,7 +35,6 @@
   transition: transform 0.6s;
 }
 
-/* При наведении на карточку планета немного поворачивается */
 .planetRow:hover .planetStage img {
   transform: rotate(4deg);
 }
@@ -51,7 +48,6 @@
   font-size: 44px;
 }
 
-/* Гиганты крупнее — они и вправду больше */
 .planetRow--giant .planetStage {
   padding: 28px 24px;
 }
@@ -60,14 +56,12 @@
   max-width: 420px;
 }
 
-/* Планета справа */
 .planetRow.reverse .planetStage {
   order: 2;
   border-right: 0;
   border-left: 1px solid var(--color-border);
 }
 
-/* Шкала сравнения размеров с Юпитером */
 .planetScale {
   display: flex;
   flex-direction: column;
@@ -104,9 +98,6 @@
   color: var(--color-accent);
 }
 
-/* ===== Адаптив ===== */
-
-/* Планета над текстом, свечение остаётся */
 @media (max-width: 900px) {
   .planetRow,
   .planetRow.reverse {
