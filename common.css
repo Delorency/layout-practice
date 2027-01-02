@@ -423,16 +423,6 @@ body {
   min-height: 620px;
   padding: 90px 20px 80px;
   text-align: center;
-  background-image:
-    radial-gradient(70% 55% at 50% 0%, var(--hero-glow, rgba(192, 132, 252, 0.18)), transparent 70%),
-    radial-gradient(55% 40% at 50% 112%, rgba(251, 191, 36, 0.08), transparent 70%),
-    linear-gradient(
-      180deg,
-      rgba(11, 9, 20, var(--hero-veil-top, 0.74)) 0%,
-      rgba(11, 9, 20, var(--hero-veil-mid, 0.88)) 55%,
-      var(--color-bg) 100%
-    ),
-    var(--hero-image, url('images/space.jpg'));
   background-size: auto, auto, auto, cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -445,21 +435,27 @@ body {
 }
 
 .hero--home {
-  --hero-image: url('images/space.jpg');
+  background-image:
+    radial-gradient(70% 55% at 50% 0%, rgba(192, 132, 252, 0.18), transparent 70%),
+    radial-gradient(55% 40% at 50% 112%, rgba(251, 191, 36, 0.08), transparent 70%),
+    linear-gradient(180deg, rgba(11, 9, 20, 0.74) 0%, rgba(11, 9, 20, 0.88) 55%, var(--color-bg) 100%),
+    url('images/space.jpg');
 }
 
 .hero--galaxies {
-  --hero-image: url('images/galaxy.jpg');
-  --hero-glow: rgba(192, 132, 252, 0.24);
-  --hero-veil-top: 0.5;
-  --hero-veil-mid: 0.72;
+  background-image:
+    radial-gradient(70% 55% at 50% 0%, rgba(192, 132, 252, 0.24), transparent 70%),
+    radial-gradient(55% 40% at 50% 112%, rgba(251, 191, 36, 0.08), transparent 70%),
+    linear-gradient(180deg, rgba(11, 9, 20, 0.5) 0%, rgba(11, 9, 20, 0.72) 55%, var(--color-bg) 100%),
+    url('images/galaxy.jpg');
 }
 
 .hero--planets {
-  --hero-image: url('images/solar-system.jpg');
-  --hero-glow: rgba(251, 191, 36, 0.16);
-  --hero-veil-top: 0.6;
-  --hero-veil-mid: 0.8;
+  background-image:
+    radial-gradient(70% 55% at 50% 0%, rgba(251, 191, 36, 0.16), transparent 70%),
+    radial-gradient(55% 40% at 50% 112%, rgba(251, 191, 36, 0.08), transparent 70%),
+    linear-gradient(180deg, rgba(11, 9, 20, 0.6) 0%, rgba(11, 9, 20, 0.8) 55%, var(--color-bg) 100%),
+    url('images/solar-system.jpg');
 }
 
 .heroContent {
