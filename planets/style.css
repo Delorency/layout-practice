@@ -1,70 +1,127 @@
-/* Страница «Планеты»: карточки планет земной группы и гигантов.
+/* Страница «Планеты»: крупные карточки планет.
    Общие стили (шапка-баннер, разделы, eyebrow, карточки) — в common.css */
 
-/* Планеты земной группы: картинка и текст в две колонки с чередованием */
+/* Список планет: одна планета — одна широкая карточка */
 .planetList {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
+/* Карточка планеты: планета крупно на «сцене» + текст */
 .planetRow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
   align-items: center;
 }
 
-.planetMedia {
+.planetRow.reverse {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+}
+
+.planetStage {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 36px;
-  background: radial-gradient(circle at 50% 50%, rgba(192, 132, 252, 0.12), transparent 65%);
+  align-self: stretch;
+  padding: 40px 32px;
   border-right: 1px solid var(--color-border);
+  background: radial-gradient(circle at 50% 50%, rgba(192, 132, 252, 0.14), transparent 68%);
 }
 
-.planetMedia img {
+.planetStage img {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  max-width: 300px;
+  max-width: 340px;
   height: auto;
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.55));
+}
+
+/* Тонкое кольцо-орбита за планетой */
+.planetRing {
+  position: absolute;
+  width: min(84%, 380px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 50%;
+  box-shadow: 0 0 0 26px rgba(192, 132, 252, 0.04);
 }
 
 .planetRow .cardBody {
   gap: 16px;
-  padding: 40px;
+  padding: 44px;
 }
 
-.planetRow.reverse .planetMedia {
+.planetRow .card-title {
+  font-size: clamp(26px, 3.2vw, 44px);
+}
+
+/* Гиганты крупнее — они и вправду больше */
+.planetRow--giant .planetStage img {
+  max-width: 440px;
+}
+
+.planetRow--giant .planetRing {
+  width: min(90%, 500px);
+}
+
+/* Планета справа */
+.planetRow.reverse .planetStage {
   order: 2;
   border-right: 0;
   border-left: 1px solid var(--color-border);
 }
 
-/* Гиганты: карточка с картинкой сверху */
-.giantMedia {
+/* Шкала сравнения размеров с Юпитером */
+.planetScale {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: radial-gradient(circle at 50% 45%, rgba(192, 132, 252, 0.14), transparent 65%);
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border-strong);
 }
 
-.giantMedia img {
-  width: 100%;
-  max-width: 220px;
-  height: auto;
+.planetScaleTrack {
+  position: relative;
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.planetScaleTrack i {
+  display: block;
+  height: 100%;
+  min-width: 5px;
+  border-radius: 999px;
+  background-image: linear-gradient(90deg, var(--color-accent), var(--color-accent-alt));
+}
+
+.planetScaleLabel {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.planetScaleLabel b {
+  font-weight: 600;
+  color: var(--color-accent);
 }
 
 /* ===== Адаптив ===== */
 @media (max-width: 900px) {
-  .planetRow {
+  .planetRow,
+  .planetRow.reverse {
     grid-template-columns: 1fr;
   }
 
-  .planetRow .planetMedia,
-  .planetRow.reverse .planetMedia {
+  .planetRow .planetStage,
+  .planetRow.reverse .planetStage {
     order: 0;
-    padding: 26px;
+    padding: 30px 24px;
     border-right: 0;
     border-left: 0;
     border-bottom: 1px solid var(--color-border);
@@ -72,5 +129,15 @@
 
   .planetRow .cardBody {
     padding: 26px;
+  }
+
+  .planetRow .planetStage img,
+  .planetRow--giant .planetStage img {
+    max-width: 300px;
+  }
+
+  .planetRow--giant .planetRing,
+  .planetRow .planetRing {
+    width: min(80%, 320px);
   }
 }
