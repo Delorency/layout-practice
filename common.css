@@ -443,7 +443,7 @@ body {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  min-height: clamp(480px, 68vh, 620px);
+  min-height: 620px;
   padding: 90px 20px 80px;
   text-align: center;
   background-image:
@@ -463,7 +463,7 @@ body {
 }
 
 .hero--compact {
-  min-height: clamp(340px, 46vh, 430px);
+  min-height: 420px;
   padding: 70px 20px 60px;
 }
 
@@ -636,31 +636,31 @@ body {
 .section-title {
   font-family: var(--font-serif);
   color: #ffffff;
-  font-size: clamp(28px, 3.4vw, 40px);
+  font-size: 40px;
   line-height: 1.2;
   font-weight: 700;
   overflow-wrap: break-word;
 }
 
 .section-heading--md {
-  font-size: clamp(24px, 2.6vw, 30px);
+  font-size: 30px;
 }
 
 /* Заголовок карточки */
 .card-title {
-  font-size: clamp(19px, 5vw, 24px);
+  font-size: 24px;
 }
 
 .card-title--lg {
-  font-size: clamp(21px, 6vw, 28px);
+  font-size: 28px;
 }
 
 .card-title--xl {
-  font-size: clamp(24px, 7.6vw, 36px);
+  font-size: 36px;
 }
 
 .card-title--2xl {
-  font-size: clamp(24px, 8vw, 40px);
+  font-size: 40px;
 }
 
 /* Длинные заголовки не должны вылезать за карточку на узких экранах */
@@ -730,11 +730,11 @@ body {
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
 }
 
-/* Сетка карточек */
+/* Сетка карточек: колонки задаются медиазапросами в конце файла */
 .cardGrid {
   display: grid;
   gap: 24px;
-  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  grid-template-columns: 1fr;
 }
 
 .cardGrid--two {
@@ -986,6 +986,17 @@ body {
 
 /* Адаптив */
 @media (min-width: 700px) {
+  .cardGrid,
+  .cardGrid--two {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .cardGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
   .cardGrid--two {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1008,16 +1019,23 @@ body {
     font-size: 48px;
   }
 
+  .section-heading,
+  .section-title {
+    font-size: 34px;
+  }
+
   .pageBody {
     padding: 60px 20px 80px;
     gap: 70px;
   }
 
   .hero {
+    min-height: 540px;
     padding: 70px 20px 60px;
   }
 
   .hero--compact {
+    min-height: 380px;
     padding: 56px 20px 50px;
   }
 
@@ -1052,9 +1070,42 @@ body {
     font-size: 17px;
   }
 
+  .section-heading,
+  .section-title {
+    font-size: 30px;
+  }
+
+  .section-heading--md {
+    font-size: 26px;
+  }
+
+  .card-title {
+    font-size: 22px;
+  }
+
+  .card-title--lg {
+    font-size: 25px;
+  }
+
+  .card-title--xl {
+    font-size: 32px;
+  }
+
+  .card-title--2xl {
+    font-size: 34px;
+  }
+
   .pageBody {
     padding: 48px 16px 70px;
     gap: 56px;
+  }
+
+  .hero {
+    min-height: 480px;
+  }
+
+  .hero--compact {
+    min-height: 340px;
   }
 
   .cardBody,
@@ -1078,7 +1129,7 @@ body {
   }
 }
 
-/* Очень узкие экраны (телефон в портретной ориентации, узкая колонка) */
+/* Очень узкие экраны (от 320px) */
 @media (max-width: 400px) {
   .pageBody {
     padding: 36px 12px 56px;
@@ -1087,6 +1138,36 @@ body {
 
   .sectionBlock {
     gap: 26px;
+  }
+
+  .section-heading,
+  .section-title {
+    font-size: 28px;
+  }
+
+  .card-title {
+    font-size: 20px;
+  }
+
+  .card-title--lg {
+    font-size: 22px;
+  }
+
+  .card-title--xl {
+    font-size: 26px;
+  }
+
+  .card-title--2xl {
+    font-size: 28px;
+  }
+
+  .hero {
+    min-height: 460px;
+    padding: 50px 14px 46px;
+  }
+
+  .hero--compact {
+    min-height: 320px;
   }
 
   .cardBody,
